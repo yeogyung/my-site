@@ -195,12 +195,62 @@ button {
 .gnb__link {
     display: block;
     padding: 12px 0;
-    font-size: 15px;
+    font-size: 16px; /* 옆의 "문의하기" 버튼과 같은 크기 (시안은 15px) */
     font-weight: 700;
     line-height: 1.5;
     color: var(--black);
     white-space: nowrap;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, scale 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 마우스를 올리면 글씨가 살짝 커진다 (자리는 차지하지 않아 옆 메뉴가 밀리지 않음) */
+@media (hover: hover) {
+    .gnb__link:hover,
+    .gnb__link:focus-visible {
+        scale: 1.12;
+    }
+
+    /* 연한 하늘색 배경: 글씨 뒤에 깔리는 둥근 판. 여백을 바꾸지 않도록 가상 요소로 그린다 */
+    .gnb__link {
+        position: relative;
+        z-index: 0;
+    }
+
+    .gnb__link::before {
+        content: "";
+        position: absolute;
+        inset: 4px -12px;
+        z-index: -1;
+        border-radius: 8px;
+        background: var(--blue-tint);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .gnb__link:hover::before,
+    .gnb__link:focus-visible::before {
+        opacity: 1;
+    }
+
+    .gnb__sub {
+        z-index: 10;
+    }
+
+    /* 하위 메뉴: 항목이 패널 폭을 꽉 채우므로 통째로 키우면 배경이 패널 밖으로 나간다.
+       배경은 패널 안쪽에 고정하고 글씨만 살짝 민다. */
+    .gnb__sub .gnb__link {
+        transition: color 0.2s ease, padding-left 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .gnb__sub .gnb__link::before {
+        inset: 2px -12px;
+    }
+
+    .gnb__sub .gnb__link:hover,
+    .gnb__sub .gnb__link:focus-visible {
+        scale: none;
+        padding-left: 4px;
+    }
 }
 
 .gnb__link:hover,
