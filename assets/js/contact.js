@@ -214,9 +214,13 @@
     }
 
     function showDone() {
+        // 폼과 구직자 안내 카드를 접고, 접수 완료 안내만 남긴다
         form.hidden = true;
+        var seeker = document.querySelector('.contact-seeker');
+        if (seeker) seeker.hidden = true;
         doneEl.hidden = false;
-        doneEl.focus();
+        doneEl.focus({ preventScroll: true });
+        doneEl.scrollIntoView({ block: 'start' });
     }
 
     form.addEventListener('submit', function (e) {
