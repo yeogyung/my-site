@@ -236,13 +236,20 @@ button {
         z-index: 10;
     }
 
+    /* 하위 메뉴: 항목이 패널 폭을 꽉 채우므로 통째로 키우면 배경이 패널 밖으로 나간다.
+       배경은 패널 안쪽에 고정하고 글씨만 살짝 민다. */
     .gnb__sub .gnb__link {
-        transform-origin: left center;
+        transition: color 0.2s ease, padding-left 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .gnb__sub .gnb__link::before {
+        inset: 2px -12px;
     }
 
     .gnb__sub .gnb__link:hover,
     .gnb__sub .gnb__link:focus-visible {
-        scale: 1.08;
+        scale: none;
+        padding-left: 4px;
     }
 }
 
