@@ -360,7 +360,6 @@
 
 /* 접수 완료 */
 .contact-done {
-    scroll-margin-top: calc(var(--header-h) + 48px);
     min-height: 40vh;
     display: flex;
     flex-direction: column;
@@ -492,4 +491,15 @@
     color: var(--main);
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+/* 접수 완료 상태: 안내 영역이 접힌 만큼 위쪽 여백을 준다 */
+.contact-body.is-done {
+    padding-top: 96px;
+}
+
+@media (max-width: 899px) {
+    .contact-body.is-done {
+        padding-top: 56px;
+    }
 }
