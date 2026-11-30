@@ -657,7 +657,8 @@
         width: 85%;
         max-width: 320px;
         margin-inline: auto;
-        border-radius: 0;
+        /* 이미지 파일(JPG)의 모서리에는 흰 바탕이 찍혀 있다. PC와 같은 둥근 모서리로 잘라 낸다. */
+        border-radius: 8.85% / 4.76%;
     }
 
     .ops-flow__item--pc {
