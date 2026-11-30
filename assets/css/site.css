@@ -200,7 +200,24 @@ button {
     line-height: 1.5;
     color: var(--black);
     white-space: nowrap;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, scale 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 마우스를 올리면 글씨가 살짝 커진다 (자리는 차지하지 않아 옆 메뉴가 밀리지 않음) */
+@media (hover: hover) {
+    .gnb__link:hover,
+    .gnb__link:focus-visible {
+        scale: 1.12;
+    }
+
+    .gnb__sub .gnb__link {
+        transform-origin: left center;
+    }
+
+    .gnb__sub .gnb__link:hover,
+    .gnb__sub .gnb__link:focus-visible {
+        scale: 1.08;
+    }
 }
 
 .gnb__link:hover,
