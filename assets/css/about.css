@@ -566,7 +566,6 @@
     }
 
     .about-head__desc {
-        line-height: 1.5;
         font-size: 17px;
     }
 
@@ -579,6 +578,7 @@
 
     .about-row__number {
         font-size: 17px;
+        line-height: 1.5; /* PC용 45px 줄 높이를 되돌린다 (모바일은 숫자가 제목 위에 온다) */
     }
 
     .about-row__text {
