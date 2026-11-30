@@ -154,9 +154,14 @@
             '문의 유형': data.type
         };
 
+        // 입력하지 않은 선택 항목은 메일에 넣지 않는다
         data.fields.forEach(function (field) {
-            payload[field.label] = field.value || '-';
+            if (field.value) payload[field.label] = field.value;
         });
+
+        // 연락처에 이메일을 적었으면, 받은 메일에서 '답장'을 눌렀을 때 문의자에게 바로 가도록 한다
+        var contact = (valueOf(data, 'contact') || '').trim();
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.replyto = contact;
         payload['개인정보 수집·이용 동의'] = data.consent ? '동의함' : '동의하지 않음';
 
         return payload;
