@@ -1,0 +1,208 @@
+// 문의하기 페이지: 문의 유형별 추가 입력 전환, 입력 검증, 문의 전송
+(function () {
+    var INQUIRY_EMAIL = 'carebridges.corp@gmail.com';
+
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+
+    var statusEl = document.getElementById('contact-status');
+    var doneEl = document.getElementById('contact-done');
+    var typeRadios = form.querySelectorAll('input[name="type"]');
+    var extraGroups = form.querySelectorAll('[data-extra-group]');
+    var requiredFields = form.querySelectorAll('.contact-field__input[required], .contact-consent__box[required]');
+
+    // ----------------------------------------------------------------------
+    // 문의 유형에 해당하는 추가 입력만 노출 (숨긴 입력은 disabled → 전송 제외)
+    // ----------------------------------------------------------------------
+    function syncExtraFields() {
+        var checked = form.querySelector('input[name="type"]:checked');
+        var active = checked ? checked.getAttribute('data-extra') : '';
+
+        Array.prototype.forEach.call(extraGroups, function (group) {
+            var on = group.getAttribute('data-extra-group') === active;
+            group.hidden = !on;
+            Array.prototype.forEach.call(group.querySelectorAll('input'), function (input) {
+                input.disabled = !on;
+            });
+        });
+    }
+
+    Array.prototype.forEach.call(typeRadios, function (radio) {
+        radio.addEventListener('change', syncExtraFields);
+    });
+    syncExtraFields();
+
+    // ----------------------------------------------------------------------
+    // 입력 검증 (오류 문구는 각 입력의 data-error)
+    // ----------------------------------------------------------------------
+    function errorElFor(field) {
+        return document.getElementById(field.id + '-error');
+    }
+
+    function isFilled(field) {
+        if (field.type === 'checkbox') return field.checked;
+        return field.value.trim() !== '';
+    }
+
+    function setFieldError(field, hasError) {
+        var errorEl = errorElFor(field);
+        if (hasError) {
+            field.setAttribute('aria-invalid', 'true');
+        } else {
+            field.removeAttribute('aria-invalid');
+        }
+        if (errorEl) {
+            errorEl.textContent = hasError ? field.getAttribute('data-error') : '';
+            errorEl.hidden = !hasError;
+        }
+    }
+
+    function validate() {
+        var firstInvalid = null;
+        Array.prototype.forEach.call(requiredFields, function (field) {
+            var ok = isFilled(field);
+            setFieldError(field, !ok);
+            if (!ok && !firstInvalid) firstInvalid = field;
+        });
+        if (firstInvalid) firstInvalid.focus();
+        return !firstInvalid;
+    }
+
+    Array.prototype.forEach.call(requiredFields, function (field) {
+        field.addEventListener(field.type === 'checkbox' ? 'change' : 'input', function () {
+            if (field.hasAttribute('aria-invalid') && isFilled(field)) setFieldError(field, false);
+        });
+    });
+
+    // ----------------------------------------------------------------------
+    // 입력값 수집: [{ label, value }] 목록 (보이는 입력만, 화면 순서대로)
+    // ----------------------------------------------------------------------
+    function collectData() {
+        var checked = form.querySelector('input[name="type"]:checked');
+        var fields = [];
+
+        Array.prototype.forEach.call(form.querySelectorAll('.contact-field__input'), function (input) {
+            if (input.disabled) return;
+            var label = form.querySelector('label[for="' + input.id + '"]');
+            fields.push({
+                name: input.name,
+                label: label ? label.textContent.replace(/\s*\*\s*$/, '').trim() : input.name,
+                value: input.value.trim()
+            });
+        });
+
+        return {
+            type: checked ? checked.value : '',
+            fields: fields,
+            consent: form.elements.consent.checked
+        };
+    }
+
+    function valueOf(data, name) {
+        for (var i = 0; i < data.fields.length; i++) {
+            if (data.fields[i].name === name) return data.fields[i].value;
+        }
+        return '';
+    }
+
+    // 문의 메일 주소(mailto:) 생성 — 제목: 문의 유형 + 기관·회사명/담당자, 본문: 모든 입력 항목
+    function buildMailtoUrl(data) {
+        var subject = '[돌봄다리 문의] ' + data.type + ' - ' + valueOf(data, 'organization') + ' / ' + valueOf(data, 'name');
+
+        var lines = ['문의 유형: ' + data.type];
+        data.fields.forEach(function (field) {
+            if (field.name === 'message') {
+                lines.push('', field.label + ':', field.value, '');
+            } else {
+                lines.push(field.label + ': ' + (field.value || '-'));
+            }
+        });
+        lines.push('', '개인정보 수집·이용 동의: ' + (data.consent ? '동의함' : '동의하지 않음'));
+
+        return 'mailto:' + INQUIRY_EMAIL +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(lines.join('\n').replace(/\r?\n/g, '\r\n'));
+    }
+
+    function openMailApp(url) {
+        window.location.href = url;
+    }
+
+    // ======================================================================
+    // 문의 전송 — 폼 백엔드를 붙일 때는 이 함수만 바꾸면 됩니다.
+    //
+    // 현재: 서버가 없어서 방문자의 메일 앱을 내용이 채워진 상태로 엽니다.
+    //       실제 전송은 방문자가 메일 앱에서 '보내기'를 눌러야 이뤄지므로
+    //       'mail-app'을 돌려주고, 화면에는 접수 완료가 아닌 안내 문구만 보여줍니다.
+    //
+    // 교체 시: fetch 등으로 data를 전송한 뒤 성공하면 'sent'로 resolve,
+    //          실패하면 reject 하세요. ('sent' → 접수 완료 화면, reject → 전송 오류 문구)
+    //
+    // data = { type: 문의 유형, fields: [{ name, label, value }], consent: true }
+    // ======================================================================
+    function submitInquiry(data) {
+        return new Promise(function (resolve) {
+            api.openMailApp(buildMailtoUrl(data));
+            resolve('mail-app');
+        });
+    }
+
+    // ----------------------------------------------------------------------
+    // 전송 결과 표시
+    // ----------------------------------------------------------------------
+    function showStatus(kind) {
+        statusEl.classList.toggle('is-error', kind === 'error');
+        statusEl.textContent = '';
+
+        if (kind === 'error') {
+            statusEl.textContent = '문의를 보내지 못했습니다. 입력한 내용은 유지되며 다시 보낼 수 있습니다.';
+        } else if (kind === 'mail-app') {
+            var link = document.createElement('a');
+            link.href = 'mailto:' + INQUIRY_EMAIL;
+            link.textContent = INQUIRY_EMAIL;
+            statusEl.appendChild(document.createTextNode('메일 앱에 문의 내용을 담아 열었습니다. 메일 앱에서 ‘보내기’를 눌러야 문의가 전송됩니다. 메일 앱이 열리지 않으면 '));
+            statusEl.appendChild(link);
+            statusEl.appendChild(document.createTextNode(' 으로 보내 주세요.'));
+        }
+        statusEl.hidden = !kind;
+    }
+
+    function showDone() {
+        form.hidden = true;
+        doneEl.hidden = false;
+        doneEl.focus();
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        showStatus('');
+        if (!validate()) return;
+
+        var submitBtn = form.querySelector('[type="submit"]');
+        submitBtn.disabled = true;
+
+        Promise.resolve()
+            .then(function () { return api.submitInquiry(collectData()); })
+            .then(function (result) {
+                if (result === 'sent') {
+                    showDone();
+                } else {
+                    showStatus('mail-app');
+                }
+            })
+            .catch(function () {
+                showStatus('error');
+            })
+            .then(function () {
+                submitBtn.disabled = false;
+            });
+    });
+
+    // 테스트·교체용으로 노출
+    var api = window.DolbomContact = {
+        collectData: collectData,
+        buildMailtoUrl: buildMailtoUrl,
+        openMailApp: openMailApp,
+        submitInquiry: submitInquiry
+    };
+})();

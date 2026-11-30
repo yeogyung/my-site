@@ -1,0 +1,274 @@
+/* ==========================================================================
+   도입 안내 (adoption.html)
+   ========================================================================== */
+
+.adoption-heading {
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   01 첫 화면
+   -------------------------------------------------------------------------- */
+.adoption-hero {
+    padding: 72px 0;
+}
+
+.adoption-hero__inner {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.adoption-hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    flex: 1 1 600px;
+    min-width: 0;
+}
+
+.adoption-hero__eyebrow {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--main);
+}
+
+.adoption-hero__title {
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.022em;
+}
+
+.adoption-hero__desc {
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+.adoption-hero__graphic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 480px;
+    height: 360px;
+}
+
+.adoption-hero__graphic img {
+    width: 240px;
+    height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   02 도입 절차
+   -------------------------------------------------------------------------- */
+.adoption-steps {
+    padding: 104px 0;
+}
+
+.adoption-steps__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 40px;
+}
+
+.adoption-step {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0;
+    line-height: 1.45;
+}
+
+.adoption-step__num {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--main);
+}
+
+.adoption-step__title {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.adoption-step__desc {
+    font-size: 18px;
+    color: var(--gray);
+}
+
+/* --------------------------------------------------------------------------
+   03 요금과 지원 범위
+   -------------------------------------------------------------------------- */
+.adoption-pricing {
+    padding: 104px 0;
+    background: var(--blue-tint);
+}
+
+.adoption-pricing__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.adoption-pricing__text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.adoption-pricing__desc {
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+.adoption-pricing__factors {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.9;
+    color: var(--main);
+}
+
+.adoption-pricing__factors li {
+    white-space: pre;
+}
+
+.adoption-pricing__factors li + li::before {
+    content: "     ·     ";
+}
+
+/* --------------------------------------------------------------------------
+   04 자주 묻는 질문
+   -------------------------------------------------------------------------- */
+.adoption-faq {
+    padding: 104px 0;
+}
+
+.adoption-faq__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.adoption-faq__list {
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   모바일
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+    .adoption-heading {
+        font-size: 30px;
+    }
+
+    .adoption-btn {
+        width: 100%;
+        height: 48px;
+    }
+
+    /* 01 */
+    .adoption-hero {
+        padding: 48px 0 56px;
+    }
+
+    .adoption-hero__text {
+        gap: 18px;
+        flex: 1 1 auto;
+    }
+
+    .adoption-hero__eyebrow {
+        font-size: 14px;
+    }
+
+    .adoption-hero__title {
+        font-size: 36px;
+        line-height: 1.25;
+    }
+
+    .adoption-hero__desc {
+        font-size: 17px;
+    }
+
+    /* 02 */
+    .adoption-steps {
+        padding: 64px 0;
+    }
+
+    .adoption-steps__list {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .adoption-step__title {
+        font-size: 26px;
+    }
+
+    .adoption-step__desc {
+        font-size: 16px;
+    }
+
+    /* 03 */
+    .adoption-pricing {
+        padding: 64px 0;
+    }
+
+    .adoption-pricing__inner {
+        align-items: stretch;
+    }
+
+    .adoption-pricing__text {
+        gap: 18px;
+    }
+
+    .adoption-pricing__desc {
+        font-size: 17px;
+    }
+
+    .adoption-pricing__factors {
+        flex-direction: column;
+        font-size: 20px;
+    }
+
+    .adoption-pricing__factors li + li::before {
+        content: none;
+    }
+
+    /* 04 */
+    .adoption-faq {
+        padding: 64px 0;
+    }
+
+    .adoption-faq__inner {
+        align-items: stretch;
+    }
+
+    .adoption-faq .faq__q {
+        font-size: 19px;
+    }
+
+    .adoption-faq .faq__a {
+        font-size: 16px;
+    }
+}
+
+/* 좁은 PC 화면: 본문 문장이 넘치지 않도록 */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .adoption-hero__title { font-size: 46px; }
+    .adoption-hero__desc { font-size: 18px; }
+    .adoption-hero__graphic { flex-basis: 360px; }
+    .adoption-heading { font-size: 42px; }
+    .adoption-step__title { font-size: 28px; }
+    .adoption-step__desc { font-size: 16px; }
+}

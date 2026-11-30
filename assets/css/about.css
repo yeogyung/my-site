@@ -1,0 +1,755 @@
+/* ==========================================================================
+   회사 소개 / 브랜딩 (about.html)
+   ========================================================================== */
+
+/* 섹션 공통 머리말 */
+.about-eyebrow {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--main);
+}
+
+.about-head {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-head--center {
+    text-align: center;
+}
+
+.about-head__title {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.about-head__desc {
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+/* 번호 + 제목 + 설명 행 (원칙, 연혁 공통) */
+.about-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+    padding: 32px 0;
+    line-height: 1.5;
+}
+
+.about-row__number {
+    flex: 0 0 96px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.about-row__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.about-row__title {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.about-row__body {
+    font-size: 19px;
+}
+
+/* --------------------------------------------------------------------------
+   01 브랜드의 약속
+   -------------------------------------------------------------------------- */
+.about-hero {
+    padding: 96px 0;
+}
+
+.about-hero__inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.about-hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.about-hero__eyebrow {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--main);
+}
+
+.about-hero__title {
+    font-size: 76px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.022em;
+}
+
+.about-hero__title em {
+    font-style: normal;
+    color: var(--main);
+}
+
+.about-hero__desc {
+    font-size: 22px;
+    line-height: 1.55;
+    color: var(--gray);
+}
+
+.about-hero__symbol {
+    flex: 0 0 auto;
+    width: 240px;
+    height: auto;
+    margin-top: 94px;
+}
+
+/* --------------------------------------------------------------------------
+   02 돌봄다리라는 이름
+   -------------------------------------------------------------------------- */
+.about-why {
+    padding: 88px 0;
+    background: var(--blue-tint);
+}
+
+.about-why__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+}
+
+.about-value {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0;
+    line-height: 1.45;
+}
+
+.about-value__number {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--main);
+}
+
+.about-value__title {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.about-value__body {
+    font-size: 18px;
+    color: var(--gray);
+}
+
+/* --------------------------------------------------------------------------
+   03 우리가 기술을 만드는 방식
+   -------------------------------------------------------------------------- */
+.about-principles {
+    padding: 88px 0;
+}
+
+.about-principles .about-rows {
+    margin-top: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   04 연결을 실현하는 서비스
+   -------------------------------------------------------------------------- */
+.about-services {
+    padding: 96px 0 104px;
+    background: var(--blue-tint);
+}
+
+.about-services__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+    margin-top: 64px;
+}
+
+.about-service {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.about-service__icon {
+    width: 112px;
+    height: 112px;
+    border: 0.7px solid var(--subtle);
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+.about-service--operations .about-service__icon {
+    border-radius: 16.8px;
+}
+
+.about-service__name {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.about-service__name img {
+    width: 25px;
+    height: 25px;
+    transition: transform 0.2s ease;
+}
+
+.about-service:hover .about-service__name img {
+    transform: translate(3px, -3px);
+}
+
+.about-service__desc {
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+/* --------------------------------------------------------------------------
+   05 현장에서 쌓아온 기록
+   -------------------------------------------------------------------------- */
+.about-journey {
+    padding: 88px 0;
+}
+
+.about-record {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 56px;
+}
+
+.about-record__body {
+    display: grid;
+    grid-template-columns: 512fr 576fr;
+    gap: 32px;
+}
+
+.about-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.about-metric {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    height: 176px;
+    padding: 20px;
+    border-radius: 8px;
+    background: #f7f9fc;
+}
+
+.about-metric__number {
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--main);
+}
+
+.about-metric__title {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.about-metric__note {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+.about-metric--primary {
+    grid-column: 1 / -1;
+    height: 194px;
+    padding: 24px;
+    background: var(--main);
+    color: var(--white);
+}
+
+.about-metric--primary .about-metric__number {
+    font-size: 64px;
+    color: inherit;
+}
+
+.about-metric--primary .about-metric__title {
+    font-size: 18px;
+}
+
+.about-metric--primary .about-metric__note {
+    font-size: 13px;
+    color: inherit;
+}
+
+.about-record__photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.about-record__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-record__caption {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+.about-rows--history {
+    margin-top: 56px;
+}
+
+.about-journey__company {
+    margin-top: 56px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+.about-journey__company span + span::before {
+    content: "|";
+    margin: 0 1.25em;
+}
+
+/* --------------------------------------------------------------------------
+   06 인증 및 지식재산권
+   -------------------------------------------------------------------------- */
+.about-credentials {
+    padding: 88px 0;
+}
+
+.about-certs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.about-cert {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.45;
+}
+
+.about-cert__thumb {
+    width: 100%;
+    aspect-ratio: 262 / 332;
+    border-radius: 12px;
+    object-fit: cover;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-cert:hover .about-cert__thumb {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(18, 27, 45, 0.1);
+}
+
+.about-cert__title {
+    margin-top: 16px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.about-cert__desc {
+    margin-top: 8px;
+    font-size: 16px;
+    color: var(--gray);
+}
+
+.about-credentials__note {
+    margin-top: 32px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+/* 서류 확대 보기 */
+.about-doc-open {
+    overflow: hidden;
+}
+
+.about-doc {
+    width: min(544px, 100% - 32px);
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: #f3f6fa;
+    color: #17293d;
+    overflow: hidden;
+}
+
+.about-doc::backdrop {
+    background: rgba(18, 27, 45, 0.6);
+}
+
+.about-doc__panel {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 24px 16px;
+    line-height: 1.2;
+}
+
+.about-doc__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 102px;
+}
+
+.about-doc__info {
+    min-width: 0;
+    padding-top: 4px;
+}
+
+.about-doc__title {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.about-doc__subtitle {
+    margin-top: 7px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.about-doc__date {
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+.about-doc__btn {
+    flex: 0 0 auto;
+    width: 66px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.about-doc__btn:hover {
+    background: var(--subtle);
+}
+
+.about-doc__btn[disabled] {
+    visibility: hidden;
+}
+
+.about-doc__figure {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 11px;
+}
+
+/* 화면 높이가 낮아도 닫기·이전/다음 버튼이 함께 보이도록 서류 높이를 제한 */
+.about-doc__image {
+    width: auto;
+    max-width: min(373px, 100%);
+    max-height: calc(100dvh - 235px);
+    background: var(--white);
+    box-shadow: 0 7.95px 26.5px rgba(13, 31, 56, 0.1);
+}
+
+.about-doc__nav {
+    display: grid;
+    grid-template-columns: 66px 1fr 66px;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.about-doc__nav[hidden] {
+    display: none;
+}
+
+.about-doc__count {
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   07 더 많은 연결을 향해
+   -------------------------------------------------------------------------- */
+.about-vision {
+    padding: 80px 0;
+    background: var(--black);
+    color: var(--white);
+}
+
+.about-vision__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.about-vision__eyebrow {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.about-vision__title {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.about-vision__desc {
+    font-size: 20px;
+    line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   모바일
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+    .about-head {
+        gap: 16px;
+    }
+
+    .about-head__title {
+        font-size: 32px;
+    }
+
+    .about-head__desc {
+        font-size: 17px;
+    }
+
+    .about-row {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .about-row__number {
+        flex: none;
+    }
+
+    .about-row__text {
+        flex: none;
+        width: 100%;
+    }
+
+    .about-row__title {
+        font-size: 25px;
+    }
+
+    .about-row__body {
+        font-size: 16px;
+    }
+
+    /* 01 */
+    .about-hero {
+        padding: 56px 0 64px;
+    }
+
+    .about-hero__eyebrow {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .about-hero__title {
+        font-size: 38px;
+    }
+
+    .about-hero__desc {
+        font-size: 18px;
+    }
+
+    /* 02 */
+    .about-why {
+        padding: 56px 0;
+    }
+
+    .about-why__list {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 32px;
+    }
+
+    .about-value__title {
+        font-size: 26px;
+    }
+
+    .about-value__body {
+        font-size: 16px;
+    }
+
+    /* 03 */
+    .about-principles {
+        padding: 56px 0;
+    }
+
+    /* 04 */
+    .about-services {
+        padding: 64px 0;
+    }
+
+    .about-services__list {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        margin-top: 40px;
+    }
+
+    .about-service {
+        gap: 20px;
+    }
+
+    .about-service__icon {
+        width: 96px;
+        height: 96px;
+        border-width: 0.6px;
+        border-radius: 12px;
+    }
+
+    .about-service--operations .about-service__icon {
+        border-radius: 14.4px;
+    }
+
+    .about-service__name {
+        gap: 12px;
+        font-size: 27px;
+        font-weight: 700;
+        line-height: 1.45;
+        letter-spacing: 0;
+    }
+
+    .about-service__name img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .about-service__desc {
+        font-size: 16px;
+    }
+
+    /* 05 */
+    .about-journey {
+        padding: 56px 0;
+    }
+
+    .about-record {
+        margin-top: 40px;
+    }
+
+    .about-record__body {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .about-record__photo {
+        aspect-ratio: 342 / 229;
+    }
+
+    .about-rows--history {
+        margin-top: 40px;
+    }
+
+    .about-journey__company {
+        margin-top: 40px;
+        font-size: 14px;
+    }
+
+    /* 06 */
+    .about-credentials {
+        padding: 56px 0;
+        background: #f7f9fc;
+    }
+
+    .about-certs {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 24px;
+        margin-top: 32px;
+    }
+
+    .about-cert__thumb {
+        aspect-ratio: 159 / 210;
+    }
+
+    .about-cert__title {
+        font-size: 19px;
+    }
+
+    .about-cert__desc {
+        margin-top: 16px;
+        font-size: 13px;
+    }
+
+    .about-doc__panel {
+        padding: 16px 16px 16px;
+    }
+
+    .about-doc__title {
+        font-size: 20px;
+    }
+
+    .about-doc__subtitle {
+        font-size: 15px;
+    }
+
+    /* 07 */
+    .about-vision {
+        padding: 56px 0;
+    }
+
+    .about-vision__title {
+        font-size: 31px;
+    }
+
+    .about-vision__desc {
+        font-size: 17px;
+    }
+}
+
+/* 좁은 PC 화면: 큰 글자와 2단 구성이 넘치지 않도록 */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .about-hero__title { font-size: 60px; }
+    .about-hero__desc { font-size: 20px; }
+    .about-hero__symbol { width: 180px; margin-top: 80px; }
+    .about-head__title { font-size: 42px; }
+    .about-value__title { font-size: 26px; }
+    .about-value__body { font-size: 16px; }
+    .about-services__list { gap: 48px; }
+    .about-service__name { font-size: 30px; }
+    .about-service__desc { font-size: 17px; }
+    .about-cert__title { font-size: 20px; }
+    .about-cert__desc { font-size: 15px; }
+    .about-vision__title { font-size: 42px; }
+}

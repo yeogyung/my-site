@@ -1,0 +1,487 @@
+/* ==========================================================================
+   문의하기 (contact.html)
+   ========================================================================== */
+
+.contact-body {
+    --contact-canvas: #f7f9fc;
+    --contact-error: #d92d20;
+}
+
+/* --------------------------------------------------------------------------
+   01 문의 안내
+   -------------------------------------------------------------------------- */
+.contact-intro {
+    padding: 88px 0 80px;
+}
+
+.contact-intro__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-intro__eyebrow {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--main);
+}
+
+.contact-intro__title {
+    font-size: 60px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.022em;
+}
+
+.contact-intro__desc {
+    font-size: 21px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+/* --------------------------------------------------------------------------
+   02 문의 입력
+   -------------------------------------------------------------------------- */
+.contact-body {
+    padding-bottom: 104px;
+}
+
+.contact-body__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+}
+
+/* 구직자 안내 */
+.contact-seeker {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--blue-tint);
+}
+
+.contact-seeker__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.contact-seeker__title img {
+    flex: none;
+    width: 23px;
+    height: 23px;
+    transition: transform 0.2s ease;
+}
+
+.contact-seeker:hover .contact-seeker__title img {
+    transform: translate(2px, -2px);
+}
+
+.contact-seeker__desc {
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+/* 입력 양식 */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-form__group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.contact-form__legend {
+    display: block;
+    width: 100%;
+    margin-bottom: 24px;
+    padding: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+/* 문의 유형 선택 */
+.contact-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.contact-type {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.contact-type input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.contact-type span {
+    display: block;
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--contact-canvas);
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--gray);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-type:hover span {
+    color: var(--black);
+}
+
+.contact-type input:checked + span {
+    background: var(--blue-tint);
+    font-weight: 700;
+    color: var(--main);
+}
+
+.contact-type input:focus-visible + span {
+    outline: 2px solid var(--main);
+    outline-offset: 3px;
+}
+
+/* 입력 필드 */
+.contact-form__row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.contact-form__row--required {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.contact-form__row--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.contact-form__row[hidden] {
+    display: none;
+}
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.contact-field__label {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.contact-field__input {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--subtle);
+    border-radius: 10px;
+    background: var(--white);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--black);
+    appearance: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-field__input::placeholder {
+    color: var(--gray);
+    opacity: 1;
+}
+
+.contact-field__input:focus {
+    outline: none;
+    border-color: var(--main);
+    box-shadow: 0 0 0 1px var(--main);
+}
+
+.contact-field__input[aria-invalid="true"] {
+    border-color: var(--contact-error);
+}
+
+.contact-field__input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 1px var(--contact-error);
+}
+
+.contact-field__input--textarea {
+    height: 160px;
+    min-height: 160px;
+    resize: vertical;
+}
+
+.contact-field__error {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--contact-error);
+}
+
+/* 시안: 오류 문구는 입력 영역과 24px 간격 */
+.contact-field > .contact-field__error {
+    margin-top: 14px;
+}
+
+/* 개인정보 동의 */
+.contact-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: flex-start;
+    font-size: 16px;
+    line-height: 1.45;
+    cursor: pointer;
+}
+
+.contact-consent__box {
+    flex: none;
+    display: grid;
+    place-content: center;
+    width: 14px;
+    height: 14px;
+    margin: 4.5px 0 0;
+    border: 1.5px solid var(--black);
+    border-radius: 2px;
+    background: var(--white);
+    appearance: none;
+    cursor: pointer;
+}
+
+.contact-consent__box::after {
+    content: "";
+    width: 4px;
+    height: 8px;
+    margin-top: -2px;
+    border: solid var(--white);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+}
+
+.contact-consent__box:checked {
+    border-color: var(--main);
+    background: var(--main);
+}
+
+.contact-consent__box:checked::after {
+    transform: rotate(45deg) scale(1);
+}
+
+.contact-consent__box[aria-invalid="true"] {
+    border-color: var(--contact-error);
+}
+
+.contact-privacy {
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.contact-privacy__toggle {
+    display: inline-block;
+    color: var(--main);
+    text-decoration: underline;
+    text-underline-position: from-font;
+    cursor: pointer;
+    list-style: none;
+}
+
+.contact-privacy__toggle::-webkit-details-marker {
+    display: none;
+}
+
+.contact-privacy__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--contact-canvas);
+    color: var(--gray);
+}
+
+.contact-privacy__body div {
+    display: flex;
+    gap: 16px;
+}
+
+.contact-privacy__body dt {
+    flex: none;
+    width: 64px;
+    font-weight: 600;
+    color: var(--black);
+}
+
+/* 전송 안내 · 전송 오류 */
+.contact-form__status {
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--black);
+}
+
+.contact-form__status.is-error {
+    color: var(--contact-error);
+}
+
+.contact-form__status a {
+    color: var(--main);
+    text-decoration: underline;
+    text-underline-position: from-font;
+}
+
+.contact-form__submit {
+    align-self: flex-start;
+}
+
+/* 접수 완료 */
+.contact-done {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.contact-done[hidden] {
+    display: none;
+}
+
+.contact-done:focus {
+    outline: none;
+}
+
+.contact-done__title {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.contact-done__desc {
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+.contact-done__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.contact-done__secondary {
+    border: 1px solid var(--subtle);
+    background: var(--white);
+    color: var(--main);
+    line-height: 1.45;
+}
+
+.contact-done__secondary:hover {
+    background: var(--contact-canvas);
+}
+
+/* --------------------------------------------------------------------------
+   모바일
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+    .contact-intro {
+        padding: 48px 0 56px;
+    }
+
+    .contact-intro__eyebrow {
+        font-size: 14px;
+    }
+
+    .contact-intro__title {
+        font-size: 36px;
+    }
+
+    .contact-intro__desc {
+        font-size: 17px;
+    }
+
+    .contact-body {
+        padding-bottom: 64px;
+    }
+
+    .contact-body__inner {
+        gap: 40px;
+    }
+
+    .contact-seeker__title {
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.45;
+        letter-spacing: 0;
+    }
+
+    .contact-seeker__title img {
+        width: 21px;
+        height: 21px;
+    }
+
+    .contact-seeker__desc {
+        font-size: 16px;
+    }
+
+    .contact-types,
+    .contact-form__row,
+    .contact-form__row--required,
+    .contact-form__row--two {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-type span {
+        font-size: 16px;
+    }
+
+    .contact-consent {
+        font-size: 14px;
+    }
+
+    .contact-consent__box {
+        width: 13px;
+        height: 13px;
+        margin-top: 3.5px;
+    }
+
+    .contact-form__status {
+        font-size: 16px;
+    }
+
+    .contact-form__submit {
+        align-self: stretch;
+    }
+
+    .contact-done__title {
+        font-size: 30px;
+        line-height: 1.3;
+    }
+
+    .contact-done__desc {
+        font-size: 17px;
+    }
+}

@@ -1,0 +1,442 @@
+/* ==========================================================================
+   기업·기관 협력 페이지 (partnership.html)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   01 첫 화면
+   -------------------------------------------------------------------------- */
+.partnership-hero {
+    padding: 112px 0;
+    background: var(--white);
+}
+
+.partnership-hero__inner {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.partnership-hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 1 592px;
+    min-width: 0;
+}
+
+.partnership-hero__eyebrow {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--main);
+}
+
+.partnership-hero__title {
+    margin-top: 20px;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.partnership-hero__desc {
+    margin-top: 20px;
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+.partnership-hero .partnership-btn {
+    margin-top: 32px;
+}
+
+.partnership-hero__photo {
+    flex: 0 1 478px;
+    min-width: 0;
+    aspect-ratio: 478 / 432;
+    border-radius: 24px;
+    object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   02 협력 유형
+   -------------------------------------------------------------------------- */
+.partnership-types {
+    padding: 112px 0;
+    background: var(--blue-tint);
+}
+
+.partnership-types__head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 48px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.partnership-types__eyebrow {
+    font-size: 20px;
+    color: var(--main);
+}
+
+.partnership-types__title {
+    font-size: 46px;
+    font-weight: 700;
+}
+
+.partnership-types__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.partnership-type {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.partnership-type__icon {
+    width: 64px;
+    height: 64px;
+    border: 0.4px solid var(--subtle);
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.partnership-type__icon--operations {
+    border-radius: 9.6px;
+}
+
+.partnership-type__name {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.partnership-type__desc {
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+/* --------------------------------------------------------------------------
+   03 함께하는 기관
+   -------------------------------------------------------------------------- */
+.partnership-record {
+    padding: 104px 0;
+    background: #f7f9fc;
+}
+
+.partnership-record__inner {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+}
+
+.partnership-record__photo {
+    flex: 1 1 616px;
+    min-width: 0;
+    aspect-ratio: 616 / 412.72;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.partnership-record__text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 0 1 440px;
+    min-width: 0;
+}
+
+.partnership-record__title {
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.partnership-record__desc {
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+/* --------------------------------------------------------------------------
+   04 진행 방법
+   -------------------------------------------------------------------------- */
+.partnership-steps {
+    padding: 104px 0;
+    background: var(--white);
+}
+
+.partnership-steps__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+}
+
+.partnership-steps__title {
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+.partnership-steps__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    width: 100%;
+}
+
+.partnership-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+
+/* 다음 단계 연결선: 아이콘 사이를 12px 띄우고 잇는다 */
+.partnership-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 31px;
+    left: calc(50% + 44px);
+    width: calc(100% + 32px - 88px);
+    height: 2px;
+    background: #cfdef5;
+}
+
+.partnership-step__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    background: #ebf2ff;
+}
+
+.partnership-step__icon img {
+    width: 32px;
+    height: 32px;
+}
+
+.partnership-step__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 0;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.partnership-step__num {
+    font-size: 14px;
+    color: var(--main);
+}
+
+.partnership-step__name {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   모바일
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+    /* 모바일 시안은 협력 유형이 첫 화면보다 먼저 온다 */
+    .partnership {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .partnership-types { order: 1; }
+    .partnership-hero { order: 2; }
+    .partnership-record { order: 3; }
+    .partnership-steps { order: 4; }
+
+    .partnership-btn {
+        width: 100%;
+        height: 48px;
+    }
+
+    /* 01 */
+    .partnership-hero {
+        padding: 48px 0 56px;
+    }
+
+    .partnership-hero__inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
+    }
+
+    .partnership-hero__text {
+        flex: none;
+    }
+
+    .partnership-hero__eyebrow {
+        font-size: 14px;
+    }
+
+    .partnership-hero__title {
+        margin-top: 18px;
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: -0.022em;
+    }
+
+    .partnership-hero__desc {
+        margin-top: 18px;
+        font-size: 17px;
+    }
+
+    .partnership-hero .partnership-btn {
+        margin-top: 18px;
+    }
+
+    .partnership-hero__photo {
+        flex: none;
+        width: 100%;
+        aspect-ratio: 342 / 286;
+        border-radius: 20px;
+    }
+
+    /* 02 */
+    .partnership-types {
+        padding: 64px 0 72px;
+    }
+
+    .partnership-types__head {
+        gap: 14px;
+        margin-bottom: 42px;
+        line-height: 1.19;
+    }
+
+    .partnership-types__eyebrow {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .partnership-types__title {
+        font-size: 32px;
+    }
+
+    .partnership-types__list {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .partnership-type {
+        gap: 17px;
+    }
+
+    .partnership-type__name {
+        font-size: 23px;
+        font-weight: 600;
+        line-height: 1.19;
+    }
+
+    .partnership-type__desc {
+        font-size: 16px;
+        line-height: 1.5;
+        color: #637085;
+    }
+
+    /* 03 */
+    .partnership-record {
+        padding: 64px 0;
+    }
+
+    .partnership-record__inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
+    }
+
+    .partnership-record__photo {
+        flex: none;
+        width: 100%;
+        aspect-ratio: 342 / 229.14;
+        border-radius: 8px;
+    }
+
+    .partnership-record__text {
+        flex: none;
+        gap: 18px;
+    }
+
+    .partnership-record__title {
+        font-size: 30px;
+    }
+
+    .partnership-record__desc {
+        font-size: 17px;
+    }
+
+    /* 04 */
+    .partnership-steps {
+        padding: 64px 0;
+    }
+
+    .partnership-steps__inner {
+        align-items: stretch;
+        gap: 40px;
+    }
+
+    .partnership-steps__title {
+        font-size: 30px;
+        text-align: left;
+    }
+
+    .partnership-steps__list {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .partnership-step {
+        align-items: stretch;
+        text-align: left;
+    }
+
+    .partnership-step::after,
+    .partnership-step__icon {
+        display: none;
+    }
+
+    .partnership-step__text {
+        gap: 20px;
+        padding: 16px 0;
+    }
+
+    .partnership-step__name {
+        font-size: 23px;
+    }
+}
+
+/* 좁은 PC 화면: 큰 글자가 넘치지 않도록 */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .partnership-hero__title { font-size: 38px; }
+    .partnership-hero__inner { gap: 40px; }
+    .partnership-types__title { font-size: 40px; }
+    .partnership-type__name { font-size: 25px; }
+    .partnership-type__desc { font-size: 17px; }
+    .partnership-type__br { display: none; }
+    .partnership-record__inner { gap: 40px; }
+    .partnership-record__text { flex-basis: 360px; }
+    .partnership-record__title { font-size: 38px; }
+    .partnership-record__desc { font-size: 18px; }
+    .partnership-steps__title { font-size: 40px; }
+    .partnership-steps__list { gap: 24px; }
+    .partnership-step:not(:last-child)::after { width: calc(100% + 24px - 88px); }
+    .partnership-step__name { font-size: 23px; }
+}
