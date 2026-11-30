@@ -7,7 +7,7 @@
     // "문의 보내기"를 누르는 즉시 그 주소로 문의 메일이 전송되고 접수 완료 화면이 나옵니다.
     // 비워 두면 방문자의 메일 앱을 여는 방식으로 동작합니다.
     // (이 키는 브라우저에 공개되어도 되는 값입니다. 정해진 메일 주소로만 전송됩니다.)
-    var WEB3FORMS_KEY = '';
+    var WEB3FORMS_KEY = '74f68b19-d1a3-4e79-8ea6-bd0cbf1aec1d';
     var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 
     var form = document.getElementById('contact-form');
@@ -190,7 +190,13 @@
         statusEl.textContent = '';
 
         if (kind === 'error') {
-            statusEl.textContent = '문의를 보내지 못했습니다. 입력한 내용은 유지되며 다시 보낼 수 있습니다.';
+            // 자동 전송이 실패해도 문의를 놓치지 않도록, 입력한 내용이 담긴 메일 링크를 함께 안내한다
+            var mailLink = document.createElement('a');
+            mailLink.href = buildMailtoUrl(collectData());
+            mailLink.textContent = '메일로 보내기';
+            statusEl.appendChild(document.createTextNode('문의를 보내지 못했습니다. 입력한 내용은 유지되며 다시 보낼 수 있습니다. 계속 안 되면 '));
+            statusEl.appendChild(mailLink);
+            statusEl.appendChild(document.createTextNode('를 눌러 주세요.'));
         } else if (kind === 'mail-app') {
             var link = document.createElement('a');
             link.href = 'mailto:' + INQUIRY_EMAIL;
