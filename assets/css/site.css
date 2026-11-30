@@ -117,7 +117,7 @@ button {
     justify-content: center;
     height: 56px;
     padding: 16px 24px;
-    border-radius: 4px;
+    border-radius: 12px; /* 시안은 4px. 더 둥글게 조정 */
     background: var(--main);
     color: var(--white);
     font-size: 16px;
