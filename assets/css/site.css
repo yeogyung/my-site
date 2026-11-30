@@ -195,7 +195,7 @@ button {
 .gnb__link {
     display: block;
     padding: 12px 0;
-    font-size: 15px;
+    font-size: 16px; /* 옆의 "문의하기" 버튼과 같은 크기 (시안은 15px) */
     font-weight: 700;
     line-height: 1.5;
     color: var(--black);
