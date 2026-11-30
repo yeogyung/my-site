@@ -456,24 +456,43 @@ button {
 /* --------------------------------------------------------------------------
    사업 영역 하위 서비스 탭 (business / jobs / operations 공통)
    현재 페이지 링크에 aria-current="page"
+
+   시안은 144px 칸에 글씨를 가운데 두고 현재 탭에 하늘색 사각형을 깔았는데,
+   첫 글씨가 본문 왼쪽 선보다 안쪽으로 들어가고 사각형이 덩어리져 보였다.
+   글씨를 본문 왼쪽 선에 맞추고, 현재 탭은 밑줄로 표시하는 방식으로 바꿨다.
    -------------------------------------------------------------------------- */
 .subnav {
     background: var(--white);
+    border-bottom: 1px solid var(--subtle);
 }
 
 .subnav__list {
     display: flex;
+    gap: 36px;
 }
 
 .subnav__link {
+    position: relative;
     display: block;
-    width: 144px;
     padding: 18px 0;
     font-size: 16px;
+    font-weight: 500;
     line-height: 1.45;
     color: var(--gray);
-    text-align: center;
     transition: color 0.2s ease;
+}
+
+/* 현재 탭 밑줄: 아래 구분선 위에 겹쳐 그린다 */
+.subnav__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--main);
+    scale: 0 1;
+    transition: scale 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .subnav__link:hover {
@@ -481,18 +500,21 @@ button {
 }
 
 .subnav__link[aria-current="page"] {
-    background: var(--blue-tint);
     font-weight: 700;
-    color: var(--main);
+    color: var(--black);
+}
+
+.subnav__link[aria-current="page"]::after {
+    scale: 1 1;
 }
 
 @media (max-width: 899px) {
-    .subnav__list > * {
-        flex: 1 1 0;
+    .subnav__list {
+        gap: 28px;
     }
 
     .subnav__link {
-        width: auto;
+        padding: 16px 0;
         font-size: 15px;
     }
 }
