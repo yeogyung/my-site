@@ -178,9 +178,10 @@
         height: 48px;
     }
 
-    /* 01 */
+    /* 01 — 흰 바탕만 이어지지 않도록 첫 화면에 옅은 바탕을 깐다 */
     .adoption-hero {
-        padding: 48px 0 56px;
+        padding: 44px 0 44px;
+        background: var(--bg-soft);
     }
 
     .adoption-hero__text {
@@ -202,17 +203,25 @@
     }
 
     /* 02 */
+    /* 배치는 시안 그대로(번호 → 제목 → 설명) 두고, 넓게 벌어져 있던 간격만 줄인다 */
     .adoption-steps {
-        padding: 64px 0;
+        padding: 48px 0;
     }
 
     .adoption-steps__list {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 4px;
+        margin-top: 20px;
+    }
+
+    .adoption-step {
+        gap: 6px;
+        padding: 14px 0;
     }
 
     .adoption-step__title {
-        font-size: 26px;
+        font-size: 24px;
+        line-height: 1.35;
     }
 
     .adoption-step__desc {
@@ -221,7 +230,7 @@
 
     /* 03 */
     .adoption-pricing {
-        padding: 64px 0;
+        padding: 52px 0;
     }
 
     .adoption-pricing__inner {
@@ -247,7 +256,7 @@
 
     /* 04 */
     .adoption-faq {
-        padding: 64px 0;
+        padding: 52px 0;
     }
 
     .adoption-faq__inner {
