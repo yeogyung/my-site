@@ -643,21 +643,18 @@
 
     .about-services__list {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 48px;
         margin-top: 40px;
     }
 
-    /* 아이콘과 서비스명을 한 줄에 놓고 설명은 그 아래 전체 폭에 둔다 */
+    /* 시안 배치 그대로(아이콘 → 서비스명 → 설명). 아이콘만 시안(96px)보다 조금 작게 둔다. */
     .about-service {
-        display: grid;
-        grid-template-columns: 64px 1fr;
-        align-items: center;
-        gap: 14px 16px;
+        gap: 20px;
     }
 
     .about-service__icon {
-        width: 64px;
-        height: 64px;
+        width: 80px;
+        height: 80px;
         border-width: 0.6px;
         border-radius: 12px;
     }
@@ -667,15 +664,11 @@
     }
 
     .about-service__name {
-        gap: 10px;
-        font-size: clamp(18px, 5.6vw, 22px);
+        gap: 12px;
+        font-size: 27px;
         font-weight: 700;
         line-height: 1.45;
         letter-spacing: 0;
-    }
-
-    .about-service__desc {
-        grid-column: 1 / -1;
     }
 
     .about-service__name img {
