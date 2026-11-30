@@ -437,11 +437,19 @@ button {
     /* 모바일 시안: 메뉴를 3개씩 두 줄로 */
     /* 시안은 가운뎃점으로 이은 두 줄이라 오른쪽이 비어 보였다.
        3칸 격자로 화면 폭에 고르게 펼치고 가운뎃점은 뺀다. */
+    /* 푸터 전체의 위아래 간격을 줄인다 */
+    .site-footer {
+        padding: 36px 0;
+    }
+
+    .site-footer__inner {
+        gap: 14px;
+    }
+
     .site-footer__nav {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 4px 12px;
-        width: 100%;
+        grid-template-columns: repeat(3, max-content);
+        gap: 0 28px;
         font-size: 14px;
     }
 
@@ -451,7 +459,7 @@ button {
 
     .site-footer__nav a {
         display: block;
-        padding: 6px 0;
+        padding: 3px 0;
     }
 }
 
