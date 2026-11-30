@@ -462,29 +462,49 @@
         gap: 16px;
     }
 
+    /* 시안은 큰 아이콘(128px) 아래에 글이 오는 세로 배치라 아이콘 오른쪽이 비어 보였다.
+       아이콘을 줄여 서비스명과 한 줄에 놓고, 설명은 그 아래 카드 폭 전체에 둔다. */
     .service-card {
-        gap: 20px;
+        position: relative;
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        align-items: center;
+        gap: 14px 16px;
         padding: 20px;
         border-radius: 20px;
     }
 
     .service-card__icon {
-        width: 128px;
-        height: 128px;
+        width: 64px;
+        height: 64px;
         border-width: 0.8px;
-        border-radius: 16px;
+        border-radius: 14px;
     }
 
     .service-card--navy .service-card__icon {
-        border-radius: 19.2px;
+        border-radius: 16px;
     }
 
     .service-card__text {
-        gap: 8px;
+        display: contents;
     }
 
     .service-card__name {
-        font-size: 24px;
+        padding-right: 32px;
+        font-size: clamp(17px, 5.3vw, 21px);
+    }
+
+    /* 화살표는 카드 오른쪽 위 모서리로 */
+    .service-card__name img {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 20px;
+        height: 20px;
+    }
+
+    .service-card__desc {
+        grid-column: 1 / -1;
     }
 
     .service-card__desc {
