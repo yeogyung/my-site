@@ -1,0 +1,185 @@
+/* ==========================================================================
+   이용약관 · 개인정보처리방침 (terms.html, privacy.html)
+   시안에 없는 페이지라 다른 페이지의 제목·본문 규칙을 따라 구성했다.
+   ========================================================================== */
+
+.legal-head {
+    padding: 88px 0 56px;
+}
+
+.legal-head__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.legal-head__eyebrow {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--main);
+}
+
+.legal-head__title {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.022em;
+}
+
+.legal-head__lead {
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--gray);
+}
+
+.legal-body {
+    padding: 0 0 120px;
+}
+
+.legal-body__inner {
+    padding-top: 48px;
+    border-top: 1px solid var(--subtle);
+    font-size: 17px;
+    line-height: 1.75;
+    color: #3d4a5f;
+}
+
+.legal-body__inner > * {
+    max-width: 840px;
+}
+
+.legal-body h2 {
+    margin: 48px 0 12px;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--black);
+}
+
+.legal-body h2:first-child {
+    margin-top: 0;
+}
+
+.legal-body p + p,
+.legal-body ul + p,
+.legal-body p + ul,
+.legal-body .legal-table-wrap + p {
+    margin-top: 12px;
+}
+
+.legal-body ul {
+    padding-left: 1.2em;
+    list-style: disc;
+}
+
+.legal-body li + li {
+    margin-top: 6px;
+}
+
+.legal-body strong {
+    font-weight: 600;
+    color: var(--black);
+}
+
+.legal-body a {
+    color: var(--main);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.legal-note {
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    font-size: 16px;
+}
+
+.legal-info {
+    margin: 12px 0 0;
+}
+
+.legal-info > div {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--subtle);
+}
+
+.legal-info dt {
+    flex: 0 0 140px;
+    font-weight: 600;
+    color: var(--black);
+}
+
+.legal-table-wrap {
+    max-width: none;
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+.legal-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.legal-table th,
+.legal-table td {
+    padding: 14px 16px;
+    border: 1px solid var(--subtle);
+    text-align: left;
+    vertical-align: top;
+}
+
+.legal-table th {
+    background: var(--bg-soft);
+    font-weight: 600;
+    color: var(--black);
+    white-space: nowrap;
+}
+
+.legal-date {
+    margin-top: 56px;
+    font-weight: 600;
+    color: var(--black);
+}
+
+@media (max-width: 899px) {
+    .legal-head {
+        padding: 48px 0 32px;
+    }
+
+    .legal-head__eyebrow {
+        font-size: 14px;
+    }
+
+    .legal-head__title {
+        font-size: 34px;
+    }
+
+    .legal-head__lead {
+        font-size: 17px;
+    }
+
+    .legal-body {
+        padding-bottom: 72px;
+    }
+
+    .legal-body__inner {
+        padding-top: 32px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .legal-body h2 {
+        margin-top: 36px;
+        font-size: 19px;
+    }
+
+    .legal-info dt {
+        flex-basis: 104px;
+    }
+}

@@ -485,3 +485,9 @@
         font-size: 17px;
     }
 }
+
+.contact-privacy__body a {
+    color: var(--main);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
