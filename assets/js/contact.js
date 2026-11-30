@@ -218,9 +218,14 @@
         form.hidden = true;
         var seeker = document.querySelector('.contact-seeker');
         if (seeker) seeker.hidden = true;
+        // 위쪽의 "문의 내용을 남겨주세요." 안내도 접어, 접수 완료 안내가 페이지의 유일한 내용이 되게 한다
+        var intro = document.querySelector('.contact-intro');
+        if (intro) intro.hidden = true;
+        var body = document.querySelector('.contact-body');
+        if (body) body.classList.add('is-done');
         doneEl.hidden = false;
         doneEl.focus({ preventScroll: true });
-        doneEl.scrollIntoView({ block: 'start' });
+        window.scrollTo(0, 0);
     }
 
     form.addEventListener('submit', function (e) {
