@@ -4,286 +4,237 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>문의하기 - 돌봄다리</title>
-    <meta name="description" content="돌봄다리 서비스 이용 문의, 제휴 제안 등 무엇이든 편하게 문의해 주세요.">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌉</text></svg>">
-    
-    <style>
-        :root {
-            --primary-navy: #1A365D;
-            --primary-blue: #3182CE;
-            --primary-light: #63B3ED;
-            --accent-green: #38A169;
-            --bg-light: #F7FAFC;
-            --bg-blue-light: #EBF8FF;
-            --text-dark: #2D3748;
-            --text-gray: #718096;
-            --white: #FFFFFF;
-            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
-            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
-            --radius-md: 16px;
-            --radius-lg: 24px;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Noto Sans KR', sans-serif; color: var(--text-dark); line-height: 1.7; }
+    <meta name="description" content="시니어 채용, 노인일자리 운영관리 도입, 기업·기관 협력까지. 문의 목적을 선택해 내용을 남겨주시면 확인 후 안내하겠습니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="문의하기 - 돌봄다리">
+    <meta property="og:description" content="문의 목적을 선택해 내용을 남겨주시면 확인 후 안내하겠습니다.">
+    <meta property="og:url" content="https://www.caretech.kr/contact.html">
+    <meta property="og:image" content="https://www.caretech.kr/assets/img/home/hero.jpg">
 
-        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05); }
-        .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--primary-navy); font-weight: 700; font-size: 1.4rem; }
-        .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-light)); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
-        nav { display: flex; gap: 8px; }
-        nav a { text-decoration: none; color: var(--text-gray); font-weight: 500; padding: 10px 18px; border-radius: 8px; transition: all 0.2s; }
-        nav a:hover, nav a.active { color: var(--primary-blue); background: var(--bg-blue-light); }
-        .nav-cta { background: var(--primary-blue) !important; color: white !important; }
-
-        .page-hero { padding: 140px 24px 60px; background: linear-gradient(165deg, var(--bg-blue-light) 0%, var(--white) 100%); text-align: center; }
-        .page-hero h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; color: var(--primary-navy); margin-bottom: 16px; }
-        .page-hero p { font-size: 1.1rem; color: var(--text-gray); }
-
-        .section { padding: 80px 24px; }
-        .contact-wrapper { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 380px; gap: 60px; }
-
-        .contact-form-card { background: var(--white); border-radius: var(--radius-lg); padding: 48px; box-shadow: var(--shadow-lg); }
-        .contact-form-card h2 { font-size: 1.4rem; font-weight: 700; color: var(--primary-navy); margin-bottom: 8px; }
-        .contact-form-card > p { color: var(--text-gray); margin-bottom: 32px; }
-
-        .form-group { margin-bottom: 24px; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .form-label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
-        .form-label .required { color: #E53E3E; margin-left: 2px; }
-        .form-input, .form-select, .form-textarea { width: 100%; padding: 14px 16px; border: 1px solid rgba(0,0,0,0.12); border-radius: var(--radius-md); font-size: 1rem; font-family: inherit; transition: all 0.2s; background: var(--white); }
-        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(49,130,206,0.1); }
-        .form-input::placeholder, .form-textarea::placeholder { color: #A0AEC0; }
-        .form-textarea { min-height: 160px; resize: vertical; }
-        .form-hint { font-size: 0.8rem; color: var(--text-gray); margin-top: 6px; }
-
-        .btn-submit { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--primary-blue), #2B6CB0); color: white; border: none; border-radius: var(--radius-md); font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
-        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(49,130,206,0.3); }
-
-        .contact-info { padding-top: 20px; }
-        .contact-info h3 { font-size: 1.2rem; font-weight: 700; color: var(--primary-navy); margin-bottom: 24px; }
-        .info-card { background: var(--bg-light); border-radius: var(--radius-md); padding: 24px; margin-bottom: 20px; }
-        .info-card-title { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--primary-navy); margin-bottom: 8px; }
-        .info-card-title span { font-size: 1.3rem; }
-        .info-card p { color: var(--text-gray); font-size: 0.95rem; }
-        .info-card a { color: var(--primary-blue); text-decoration: none; }
-
-        .kakao-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px; background: #FEE500; color: #3C1E1E; border: none; border-radius: var(--radius-md); font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; margin-top: 20px; }
-        .kakao-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(254,229,0,0.4); }
-
-        .response-note { background: var(--bg-blue-light); border-radius: var(--radius-md); padding: 20px; margin-top: 24px; }
-        .response-note h4 { font-size: 0.95rem; font-weight: 600; color: var(--primary-navy); margin-bottom: 8px; }
-        .response-note p { font-size: 0.85rem; color: var(--text-gray); }
-
-        footer { background: var(--primary-navy); color: white; padding: 48px 24px; margin-top: 60px; }
-        .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
-        .footer-logo { display: flex; align-items: center; gap: 10px; color: white; text-decoration: none; font-weight: 700; }
-        .footer-logo .logo-icon { background: rgba(255,255,255,0.2); }
-        .footer-links { display: flex; gap: 32px; }
-        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; }
-        .footer-copyright { font-size: 0.85rem; opacity: 0.5; }
-
-        /* Success Modal */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; }
-        .modal-overlay.show { display: flex; }
-        .modal-content { background: white; border-radius: var(--radius-lg); padding: 48px; text-align: center; max-width: 400px; margin: 24px; }
-        .modal-icon { font-size: 4rem; margin-bottom: 20px; }
-        .modal-content h3 { font-size: 1.4rem; font-weight: 700; color: var(--primary-navy); margin-bottom: 12px; }
-        .modal-content p { color: var(--text-gray); margin-bottom: 24px; }
-        .modal-btn { padding: 14px 32px; background: var(--primary-blue); color: white; border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; }
-
-        @media (max-width: 1024px) {
-            .contact-wrapper { grid-template-columns: 1fr; max-width: 600px; }
-            .contact-info { order: -1; }
-        }
-        @media (max-width: 768px) {
-            nav { display: none; }
-            .form-row { grid-template-columns: 1fr; }
-            .contact-form-card { padding: 32px 24px; }
-            .footer-inner { flex-direction: column; text-align: center; }
-            .footer-links { flex-wrap: wrap; justify-content: center; }
-        }
-    
-        /* ==================== FOOTER: 사업자 정보 ==================== */
-        .footer-biz {
-            max-width: 1280px;
-            margin: 32px auto 0;
-            padding-top: 24px;
-            border-top: 1px solid rgba(255,255,255,0.12);
-            font-size: 0.8rem;
-            line-height: 1.9;
-            color: rgba(255,255,255,0.5);
-            text-align: left;
-        }
-        .footer-biz strong { font-weight: 600; color: rgba(255,255,255,0.7); margin-right: 6px; }
-        .footer-biz .sep { margin: 0 10px; opacity: 0.3; }
-        @media (max-width: 640px) {
-            .footer-biz { font-size: 0.75rem; text-align: center; }
-            .footer-biz .sep { display: none; }
-            .footer-biz span { display: block; }
-        }
-</style>
+    <link rel="icon" type="image/svg+xml" href="assets/img/common/favicon.svg">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/contact.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <header>
-        <div class="header-inner">
-            <a href="index.html" class="logo"><div class="logo-icon">🌉</div><span>돌봄다리</span></a>
-            <nav>
-                <a href="index.html">홈</a>
-                <a href="service-matching.html">서비스</a>
-                <a href="about.html">회사소개</a>
-                <a href="support.html">고객지원</a>
-                <a href="#" class="nav-cta active">문의하기</a>
+    <!-- 공통 헤더 -->
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="site-header__brand" href="index.html" aria-label="돌봄다리 홈">
+                <img src="assets/img/common/logo.svg" alt="돌봄다리" width="130" height="36">
+            </a>
+
+            <nav class="gnb" aria-label="주 메뉴">
+                <div class="gnb__item gnb__item--has-sub">
+                    <button type="button" class="gnb__link" aria-expanded="false" aria-controls="gnb-sub-business">사업 영역 ▾</button>
+                    <div class="gnb__sub" id="gnb-sub-business">
+                        <a class="gnb__link" href="business.html">사업 소개</a>
+                        <a class="gnb__link" href="jobs.html">구인구직</a>
+                        <a class="gnb__link" href="operations.html">운영관리</a>
+                    </div>
+                </div>
+                <a class="gnb__link" href="partnership.html">기업·기관 협력</a>
+                <a class="gnb__link" href="adoption.html">도입 안내</a>
+                <a class="gnb__link" href="about.html">회사 소개</a>
             </nav>
+            <a class="btn btn--sm" href="contact.html">문의하기</a>
+
+            <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav">
+                <img src="assets/img/common/icon-menu.svg" alt="" width="24" height="24">
+            </button>
         </div>
+
+        <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴">
+            <p class="mobile-nav__label">사업 영역</p>
+            <a class="mobile-nav__link mobile-nav__link--sub" href="business.html">사업 소개</a>
+            <a class="mobile-nav__link mobile-nav__link--sub" href="jobs.html">구인구직</a>
+            <a class="mobile-nav__link mobile-nav__link--sub" href="operations.html">운영관리</a>
+            <hr class="mobile-nav__divider">
+            <a class="mobile-nav__link" href="partnership.html">기업·기관 협력</a>
+            <a class="mobile-nav__link" href="adoption.html">도입 안내</a>
+            <a class="mobile-nav__link" href="about.html">회사 소개</a>
+            <a class="mobile-nav__link" href="contact.html" aria-current="page">문의하기</a>
+        </nav>
     </header>
 
-    <section class="page-hero">
-        <h1>문의하기</h1>
-        <p>무엇이든 편하게 물어보세요. 영업일 기준 24시간 내 답변드립니다.</p>
-    </section>
+    <main>
+        <!-- 01 문의 안내 -->
+        <section class="contact-intro">
+            <div class="container contact-intro__inner">
+                <p class="contact-intro__eyebrow">문의하기</p>
+                <h1 class="contact-intro__title">문의 내용을 남겨주세요.</h1>
+                <p class="contact-intro__desc">문의 목적을 선택해 내용을 남겨주시면 확인 후 안내하겠습니다.</p>
+            </div>
+        </section>
 
-    <section class="section">
-        <div class="contact-wrapper">
-            <div class="contact-form-card">
-                <h2>문의 내용을 남겨주세요</h2>
-                <p>서비스 이용, 제휴 제안, 기술 지원 등 무엇이든 환영합니다.</p>
-                
-                <form id="contactForm">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">기관명</label>
-                            <input type="text" class="form-input" name="organization" placeholder="기관명을 입력해 주세요">
+        <!-- 02 문의 입력 -->
+        <section class="contact-body">
+            <div class="container contact-body__inner">
+                <!-- 구직자 안내 -->
+                <a class="contact-seeker" href="jobs.html">
+                    <h2 class="contact-seeker__title">일자리를 찾고 계신가요? <img src="assets/img/contact/arrow-up-right.svg" alt="" width="23" height="23"></h2>
+                    <p class="contact-seeker__desc">공고와 지원 안내는 구인구직 서비스에서 확인하세요.</p>
+                </a>
+
+                <!-- 문의 유형별 입력 양식
+                     JS가 꺼져 있으면 action의 mailto로 기본 전송(메일 앱 열림)됩니다. -->
+                <form class="contact-form" id="contact-form" action="mailto:carebridges.corp@gmail.com" method="post" enctype="text/plain" novalidate>
+                    <fieldset class="contact-form__group">
+                        <legend class="contact-form__legend">문의 유형</legend>
+                        <div class="contact-types">
+                            <label class="contact-type">
+                                <input type="radio" name="type" value="시니어 채용 문의" data-extra="hire" required>
+                                <span>시니어 채용 문의</span>
+                            </label>
+                            <label class="contact-type">
+                                <input type="radio" name="type" value="운영관리 도입 상담" data-extra="ops" checked>
+                                <span>운영관리 도입 상담</span>
+                            </label>
+                            <label class="contact-type">
+                                <input type="radio" name="type" value="기업·기관 협력" data-extra="partner">
+                                <span>기업·기관 협력</span>
+                            </label>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">담당자명 <span class="required">*</span></label>
-                            <input type="text" class="form-input" name="name" placeholder="성함을 입력해 주세요" required>
+                    </fieldset>
+
+                    <div class="contact-form__row contact-form__row--required">
+                        <div class="contact-field">
+                            <label class="contact-field__label" for="contact-organization">기관·회사명 *</label>
+                            <input class="contact-field__input" type="text" id="contact-organization" name="organization" placeholder="기관 또는 회사명을 입력해 주세요." autocomplete="organization" required aria-describedby="contact-organization-error" data-error="기관 또는 회사명을 입력해 주세요.">
+                            <p class="contact-field__error" id="contact-organization-error" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label class="contact-field__label" for="contact-name">담당자 이름 *</label>
+                            <input class="contact-field__input" type="text" id="contact-name" name="name" placeholder="담당자 이름을 입력해 주세요." autocomplete="name" required aria-describedby="contact-name-error" data-error="담당자 이름을 입력해 주세요.">
+                            <p class="contact-field__error" id="contact-name-error" hidden></p>
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">이메일 <span class="required">*</span></label>
-                            <input type="email" class="form-input" name="email" placeholder="example@email.com" required>
+                    <div class="contact-field">
+                        <label class="contact-field__label" for="contact-contact">이메일 또는 연락 가능한 전화번호 *</label>
+                        <input class="contact-field__input" type="text" inputmode="email" id="contact-contact" name="contact" placeholder="연락받을 이메일 또는 전화번호를 입력해 주세요." autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="contact-contact-error" data-error="연락받을 이메일 또는 전화번호를 입력해 주세요.">
+                        <p class="contact-field__error" id="contact-contact-error" hidden></p>
+                    </div>
+
+                    <div class="contact-field">
+                        <label class="contact-field__label" for="contact-message">문의 내용 *</label>
+                        <textarea class="contact-field__input contact-field__input--textarea" id="contact-message" name="message" placeholder="현재 상황과 궁금한 점을 알려주세요." required aria-describedby="contact-message-error" data-error="문의 내용을 입력해 주세요."></textarea>
+                        <p class="contact-field__error" id="contact-message-error" hidden></p>
+                    </div>
+
+                    <fieldset class="contact-form__group">
+                        <legend class="contact-form__legend">추가 정보 (선택)</legend>
+
+                        <!-- 선택한 문의 유형에 해당하는 추가 입력만 보입니다 -->
+                        <div class="contact-form__row contact-form__row--extra" data-extra-group="hire" hidden>
+                            <div class="contact-field">
+                                <label class="contact-field__label" for="contact-hire-role">채용 직무</label>
+                                <input class="contact-field__input" type="text" id="contact-hire-role" name="hire_role" placeholder="채용하려는 직무를 알려주세요." autocomplete="off" disabled>
+                            </div>
+                            <div class="contact-field">
+                                <label class="contact-field__label" for="contact-hire-region">근무 지역</label>
+                                <input class="contact-field__input" type="text" id="contact-hire-region" name="hire_region" placeholder="근무 지역을 알려주세요." autocomplete="off" disabled>
+                            </div>
+                            <div class="contact-field">
+                                <label class="contact-field__label" for="contact-hire-count">채용 예정 인원</label>
+                                <input class="contact-field__input" type="text" id="contact-hire-count" name="hire_count" placeholder="채용 예정 인원을 알려주세요." autocomplete="off" disabled>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">연락처</label>
-                            <input type="tel" class="form-input" name="phone" placeholder="010-0000-0000">
+
+                        <div class="contact-form__row contact-form__row--extra" data-extra-group="ops">
+                            <div class="contact-field">
+                                <label class="contact-field__label" for="contact-ops-participants">참여자 규모</label>
+                                <input class="contact-field__input" type="text" id="contact-ops-participants" name="ops_participants" placeholder="참여자 규모를 알려주세요." autocomplete="off">
+                            </div>
+                            <div class="contact-field">
+                                <label class="contact-field__label" for="contact-ops-sites">근무지 수</label>
+                                <input class="contact-field__input" type="text" id="contact-ops-sites" name="ops_sites" placeholder="운영 근무지 수를 알려주세요." autocomplete="off">
+                            </div>
+                            <div class="contact-field">
+                                <label class="contact-field__label" for="contact-ops-tasks">관심 업무</label>
+                                <input class="contact-field__input" type="text" id="contact-ops-tasks" name="ops_tasks" placeholder="먼저 정리할 업무를 알려주세요." autocomplete="off">
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="form-group">
-                        <label class="form-label">문의 유형 <span class="required">*</span></label>
-                        <select class="form-select" name="type" required>
-                            <option value="">문의 유형을 선택해 주세요</option>
-                            <option value="service">서비스 이용 문의</option>
-                            <option value="partnership">제휴 제안</option>
-                            <option value="tech">기술 지원</option>
-                            <option value="other">기타</option>
-                        </select>
-                    </div>
+                        <div class="contact-form__row contact-form__row--extra contact-form__row--two" data-extra-group="partner" hidden>
+                            <div class="contact-field">
+                                <label class="contact-field__label" for="contact-partner-topic">제안 주제</label>
+                                <input class="contact-field__input" type="text" id="contact-partner-topic" name="partner_topic" placeholder="제안 주제를 알려주세요." autocomplete="off" disabled>
+                            </div>
+                            <div class="contact-field">
+                                <label class="contact-field__label" for="contact-partner-schedule">희망 일정</label>
+                                <input class="contact-field__input" type="text" id="contact-partner-schedule" name="partner_schedule" placeholder="희망 일정을 알려주세요." autocomplete="off" disabled>
+                            </div>
+                        </div>
+                    </fieldset>
 
-                    <div class="form-group">
-                        <label class="form-label">문의 내용 <span class="required">*</span></label>
-                        <textarea class="form-textarea" name="message" placeholder="문의 내용을 자유롭게 작성해 주세요." required></textarea>
-                        <p class="form-hint">구체적으로 작성해 주시면 더 정확한 답변을 드릴 수 있습니다.</p>
-                    </div>
+                    <label class="contact-consent" for="contact-consent">
+                        <input class="contact-consent__box" type="checkbox" id="contact-consent" name="consent" value="동의" required aria-describedby="contact-consent-error" data-error="개인정보 수집·이용 동의를 확인해 주세요.">
+                        <span>[필수] 문의 응대를 위한 개인정보 수집·이용에 동의합니다.</span>
+                    </label>
 
-                    <button type="submit" class="btn-submit">문의하기</button>
+                    <details class="contact-privacy">
+                        <summary class="contact-privacy__toggle">수집·이용 내용 보기</summary>
+                        <dl class="contact-privacy__body">
+                            <div><dt>수집 항목</dt><dd>기관·회사명, 담당자 이름, 이메일 또는 전화번호, 문의 내용, 추가 정보(선택 입력)</dd></div>
+                            <div><dt>이용 목적</dt><dd>문의 내용 확인 및 응대</dd></div>
+                            <div><dt>보유 기간</dt><dd>답변 완료 후 1년 보관 뒤 파기</dd></div>
+                            <div><dt>처리 위탁</dt><dd>문의 접수·전달을 위해 Web3Forms(국외)를 이용합니다. 자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에서 확인할 수 있습니다.</dd></div>
+                            <div><dt>동의 거부</dt><dd>동의하지 않을 수 있으나, 이 경우 문의 폼을 이용할 수 없습니다.</dd></div>
+                        </dl>
+                    </details>
+
+                    <p class="contact-field__error" id="contact-consent-error" hidden></p>
+
+                    <p class="contact-form__status" id="contact-status" role="status" aria-live="polite" hidden></p>
+
+                    <button type="submit" class="btn btn--sm contact-form__submit">문의 보내기</button>
                 </form>
-            </div>
 
-            <div class="contact-info">
-                <h3>다른 방법으로 연락하기</h3>
-                
-                <div class="info-card">
-                    <div class="info-card-title"><span>📧</span> 이메일</div>
-                    <p><a href="mailto:carebridges.corp@gmail.com">carebridges.corp@gmail.com</a></p>
-                </div>
-
-                <div class="info-card">
-                    <div class="info-card-title"><span>📞</span> 전화</div>
-                    <p>010-4363-0412<br><small style="color: var(--text-gray);">평일 09:00 - 18:00</small></p>
-                </div>
-
-                <div class="info-card">
-                    <div class="info-card-title"><span>📍</span> 주소</div>
-                    <p>서울특별시 서대문구 성산로 512-42, 2층 201호<br>(대신동, 이화 스타트업 이룸센터)</p>
-                </div>
-
-                <a href="http://pf.kakao.com/_xczamn"
-   class="kakao-btn"
-   target="_blank"
-   rel="noopener">
-    <span>💬</span> 카카오톡 채널로 문의하기
-</a>
-
-
-                <div class="response-note">
-                    <h4>📌 답변 안내</h4>
-                    <p>영업일 기준 24시간 내 담당자가 이메일로 답변드립니다. 급한 문의는 카카오톡 채널을 이용해 주세요.</p>
+                <!-- 접수 완료: 실제 전송(폼 백엔드)이 연결되어 submitInquiry()가 'sent'를 돌려줄 때만 보입니다 -->
+                <div class="contact-done" id="contact-done" tabindex="-1" hidden>
+                    <h2 class="contact-done__title">문의가 접수되었습니다.</h2>
+                    <p class="contact-done__desc">남겨주신 내용을 확인한 뒤 입력하신 연락처로 안내하겠습니다.</p>
+                    <div class="contact-done__actions">
+                        <a class="btn btn--sm" href="index.html">홈으로</a>
+                        <a class="btn btn--sm contact-done__secondary" href="business.html">다른 서비스 살펴보기</a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Success Modal -->
-    <div class="modal-overlay" id="successModal">
-        <div class="modal-content">
-            <div class="modal-icon">✅</div>
-            <h3>문의가 접수되었습니다</h3>
-            <p>영업일 기준 24시간 내에 입력하신 이메일로 답변드리겠습니다.</p>
-            <button class="modal-btn" onclick="closeModal()">확인</button>
-        </div>
-    </div>
-
-    <footer>
-        <div class="footer-inner">
-            <a href="index.html" class="footer-logo"><div class="logo-icon">🌉</div><span>돌봄다리</span></a>
-            <div class="footer-links">
-                <a href="index.html">홈</a>
-                <a href="about.html">회사소개</a>
-                <a href="service-matching.html">서비스</a>
-                <a href="support.html">고객지원</a>
-            </div>
-            <div class="footer-copyright">© 2025 돌봄다리. All rights reserved.</div>
-        </div>
-        <div class="footer-biz">
-            <p>
-                <span><strong>상호</strong>돌봄테크</span><span class="sep">|</span>
-                <span><strong>대표자</strong>박여경</span><span class="sep">|</span>
-                <span><strong>사업자등록번호</strong>408-32-54225</span>
-            </p>
-            <p>
-                <span><strong>주소</strong>서울특별시 서대문구 성산로 512-42, 2층 201호 (대신동, 이화 스타트업 이룸센터)</span>
-            </p>
-            <p>
-                <span><strong>이메일</strong>carebridges.corp@gmail.com</span><span class="sep">|</span>
-                <span><strong>전화</strong>010-4363-0412</span><span class="sep">|</span>
-                <span><strong>업종</strong>정보통신업 · 광고 대행업 · 고용 알선업</span>
-            </p>
+    <!-- 공통 푸터 -->
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <a class="site-footer__brand" href="index.html" aria-label="돌봄다리 홈">
+                <img src="assets/img/common/logo.svg" alt="돌봄다리" width="130" height="36">
+            </a>
+            <p class="site-footer__tagline">시니어 구인구직과 노인일자리 운영관리</p>
+            <ul class="site-footer__nav">
+                <li><a href="business.html">사업 영역</a></li>
+                <li><a href="jobs.html">구인구직</a></li>
+                <li><a href="operations.html">운영관리</a></li>
+                <li><a href="partnership.html">기업·기관 협력</a></li>
+                <li><a href="adoption.html">도입 안내</a></li>
+                <li><a href="contact.html">문의</a></li>
+            </ul>
+            <ul class="site-footer__legal">
+                <li><a href="terms.html">이용약관</a></li>
+                <li><a href="privacy.html">개인정보처리방침</a></li>
+            </ul>
+            <address class="site-footer__info">
+                상호 돌봄테크<span class="sep">·</span>대표 박여경<span class="sep pc-only">·</span><br class="mo-only">사업자등록번호 408-32-54225<br>
+                <span class="pc-only">주소: 서울특별시 서대문구 성산로 512-42 이화스타트업 이룸센터 201호<br>
+                전화번호: 063-223-1202<span class="sep">·</span>이메일: <a href="mailto:carebridges.corp@gmail.com">carebridges.corp@gmail.com</a><br></span>
+                © 돌봄테크. All rights reserved.
+            </address>
         </div>
     </footer>
 
-    <script>
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            // 실제로는 서버로 데이터 전송
-            document.getElementById('successModal').classList.add('show');
-            this.reset();
-        });
-
-        function closeModal() {
-            document.getElementById('successModal').classList.remove('show');
-        }
-
-        // 모달 외부 클릭 시 닫기
-        document.getElementById('successModal').addEventListener('click', function(e) {
-            if (e.target === this) closeModal();
-        });
-    </script>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/contact.js"></script>
 </body>
 </html>

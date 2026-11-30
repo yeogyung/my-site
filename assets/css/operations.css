@@ -1,0 +1,762 @@
+/* ==========================================================================
+   사업 영역 - 노인일자리 운영관리 (operations.html)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   01 첫 화면
+   -------------------------------------------------------------------------- */
+.ops-hero {
+    padding: 88px 0 95px;
+    overflow: hidden;
+}
+
+.ops-hero__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.ops-hero__eyebrow {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--main);
+}
+
+.ops-hero__title {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.022em;
+}
+
+.ops-hero__desc {
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--gray);
+}
+
+.ops-hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* 어드민 화면 + 아래에 낮게 받치는 브랜드 면 */
+.ops-hero__visual {
+    position: relative;
+    margin-top: 60px;
+    padding-bottom: 2.75%;
+}
+
+.ops-hero__visual::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    aspect-ratio: 1120 / 550;
+    border-radius: 24px;
+    background: var(--blue-tint);
+}
+
+.ops-hero__screen {
+    position: relative;
+    width: 96.43%;
+    margin-inline: auto;
+    border-radius: 14px;
+    box-shadow: 0 16px 42px rgba(18, 27, 45, 0.08);
+}
+
+/* 노인일자리 운영관리 전용 배지 */
+.ops-badge {
+    --badge-w: 112.46px;
+    position: absolute;
+    top: -100px;
+    right: -6.5px;
+    z-index: 1;
+    width: var(--badge-w);
+    filter: drop-shadow(0 3.75px 4.37px rgba(3, 13, 36, 0.22));
+}
+
+.ops-badge img {
+    width: 100%;
+}
+
+.ops-badge__text {
+    position: absolute;
+    top: 29.5%;
+    left: 0;
+    right: 0;
+    font-size: calc(var(--badge-w) * 0.1067);
+    font-weight: 600;
+    line-height: calc(var(--badge-w) * 0.1667);
+    color: #ffe7a8;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.ops-badge__text strong {
+    font-size: calc(var(--badge-w) * 0.1156);
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   02 현장의 연결
+   -------------------------------------------------------------------------- */
+.ops-brand {
+    padding: 64px 0;
+    background: #f7f9fc;
+}
+
+.ops-brand__inner {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.ops-brand__graphic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 500px;
+    height: 480px;
+}
+
+.ops-brand__graphic img {
+    width: 320px;
+}
+
+.ops-brand__body {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    flex: 0 0 440px;
+}
+
+.ops-brand__text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.ops-brand__eyebrow {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--gray);
+    opacity: 0.7;
+}
+
+.ops-brand__title {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.ops-brand__desc {
+    font-size: 18px;
+    line-height: 1.45;
+    opacity: 0.7;
+}
+
+.ops-brand__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ops-brand__list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.ops-brand__num {
+    flex: 0 0 28px;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.45;
+}
+
+/* --------------------------------------------------------------------------
+   03~05 기능 소개 공통 (제목 영역)
+   -------------------------------------------------------------------------- */
+.ops-feature__head {
+    display: flex;
+    align-items: flex-end;
+    gap: 100px;
+}
+
+.ops-feature__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ops-feature__eyebrow {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--main);
+}
+
+.ops-feature__title {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.ops-feature__desc {
+    width: 400px;
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+/* --------------------------------------------------------------------------
+   03 출결 관리
+   -------------------------------------------------------------------------- */
+.ops-attendance {
+    padding: 88px 0 96px;
+}
+
+.ops-attendance .ops-feature__head {
+    margin-bottom: 56px;
+}
+
+.ops-flow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 50px;
+    border-radius: 30.77px;
+    background: #f7f9fc;
+}
+
+.ops-flow__item {
+    display: flex;
+    flex-direction: column;
+    gap: 15.4px;
+    min-width: 0;
+}
+
+.ops-flow__item--phone {
+    flex: 0 0 25.94%;
+}
+
+.ops-flow__item--pc {
+    flex: 0 0 65.07%;
+}
+
+.ops-flow__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 4.6px;
+    line-height: 1.45;
+    white-space: nowrap;
+}
+
+.ops-flow__who {
+    font-size: 18.46px;
+    font-weight: 700;
+    color: var(--main);
+}
+
+.ops-flow__what {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.ops-flow__screen {
+    width: 100%;
+}
+
+.ops-flow__item--phone .ops-flow__screen {
+    border-radius: 8.85% / 4.76%;
+}
+
+.ops-flow__pc {
+    position: relative;
+    padding-top: 2.7px;
+}
+
+/* 휴대폰 → PC 로 이어지는 연결선 */
+.ops-flow__connector {
+    position: absolute;
+    top: 47.4%;
+    right: 100%;
+    width: 72px;
+    max-width: none;
+    margin-right: 7px;
+    transform: translateY(-50%);
+}
+
+/* --------------------------------------------------------------------------
+   04 공지 관리
+   -------------------------------------------------------------------------- */
+.ops-notice {
+    padding: 104px 0 88px;
+}
+
+.ops-notice .ops-feature__head {
+    margin-bottom: 74px;
+}
+
+.ops-notice__board {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 51px 53px 40px 32px;
+    border-radius: 30px;
+    background: var(--blue-tint);
+}
+
+.ops-notice__item--pc {
+    flex: 0 0 74.1%;
+}
+
+.ops-notice__item--phone {
+    flex: 0 0 21.43%;
+}
+
+.ops-notice__item img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(18, 27, 45, 0.08);
+}
+
+.ops-notice__item figcaption {
+    margin-top: 31px;
+    padding-left: 19px;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.45;
+    white-space: nowrap;
+}
+
+.ops-notice__item--phone figcaption {
+    padding-left: 11px;
+}
+
+/* --------------------------------------------------------------------------
+   05 기록과 소통
+   -------------------------------------------------------------------------- */
+.ops-record {
+    padding: 104px 0;
+    background: #f7f9fc;
+}
+
+.ops-record__head {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.ops-record .ops-feature__title {
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.ops-record__desc {
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+.ops-record__screen {
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   06 문의 강조
+   -------------------------------------------------------------------------- */
+.ops-cta {
+    padding: 80px 0;
+    background: var(--black);
+    color: var(--white);
+}
+
+.ops-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.ops-cta__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.ops-cta__title {
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.ops-cta__actions {
+    display: flex;
+    gap: 12px;
+}
+
+.ops-cta__btn {
+    height: 55px;
+    background: var(--white);
+    line-height: 1.45;
+    color: var(--main);
+}
+
+.ops-cta__btn:hover {
+    background: var(--blue-tint);
+}
+
+/* 기관별 기능 선택 예시 */
+.ops-pick {
+    flex: 0 1 540px;
+    min-width: 0;
+    padding: 17px 24px 22px;
+    border-radius: 18px;
+    background: #1a2940;
+}
+
+.ops-pick__title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 21px;
+}
+
+.ops-pick__list {
+    display: flex;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.ops-pick__item {
+    position: relative;
+    flex: 1 1 0;
+    height: 104px;
+    padding: 65px 0 0 15px;
+    border-radius: 12px;
+    background: #223147;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 19px;
+    color: #a6b5c9;
+    white-space: nowrap;
+}
+
+.ops-pick__item.is-on {
+    background: #1751a1;
+    color: var(--white);
+}
+
+.ops-pick__icon {
+    position: absolute;
+    top: 16px;
+    left: 15px;
+    width: 30px;
+    height: 30px;
+}
+
+.ops-pick__check {
+    position: absolute;
+    top: 13px;
+    right: 12px;
+    width: 18px;
+    height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   모바일
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+    /* 01 */
+    .ops-hero {
+        padding: 64px 0;
+    }
+
+    .ops-hero__head {
+        align-items: stretch;
+        text-align: left;
+    }
+
+    .ops-hero__eyebrow {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .ops-hero__title {
+        font-size: 38px;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    .ops-hero__desc {
+        margin-top: 12px;
+        font-size: 18px;
+        line-height: 1.45;
+    }
+
+    .ops-hero__actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-top: -4px;
+    }
+
+    .ops-hero__actions .btn {
+        width: 100%;
+    }
+
+    .ops-hero__visual {
+        margin-top: 32px;
+        padding: 65px 0 0;
+    }
+
+    .ops-hero__visual::before {
+        content: none;
+    }
+
+    .ops-hero__screen {
+        width: 100%;
+        border-radius: 4px;
+        box-shadow: none;
+    }
+
+    .ops-badge {
+        --badge-w: 76px;
+        top: -10px;
+        right: 2px;
+    }
+
+    /* 02 */
+    .ops-brand {
+        padding: 64px 0 76px;
+    }
+
+    .ops-brand__inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 28px;
+    }
+
+    .ops-brand__graphic {
+        flex: none;
+        height: auto;
+        padding: 12px 0 18px;
+    }
+
+    .ops-brand__body {
+        flex: none;
+        gap: 28px;
+    }
+
+    .ops-brand__text {
+        gap: 18px;
+    }
+
+    .ops-brand__eyebrow {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 17px;
+        color: #7d8ca6;
+        opacity: 1;
+    }
+
+    .ops-brand__title {
+        font-size: 32px;
+        line-height: 1.25;
+    }
+
+    .ops-brand__desc {
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--gray);
+        opacity: 1;
+    }
+
+    .ops-brand__list {
+        gap: 17px;
+    }
+
+    .ops-brand__list li {
+        align-items: flex-start;
+        gap: 25px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 21px;
+    }
+
+    .ops-brand__num {
+        flex-basis: 34px;
+        font-weight: 600;
+        line-height: 17px;
+        color: #8a94a6;
+        opacity: 1;
+    }
+
+    /* 03~05 공통 */
+    .ops-feature__head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .ops-feature__heading {
+        gap: 18px;
+    }
+
+    .ops-feature__eyebrow {
+        font-size: 14px;
+    }
+
+    .ops-feature__title,
+    .ops-record .ops-feature__title {
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        white-space: normal;
+    }
+
+    .ops-feature__desc {
+        width: auto;
+        font-size: 17px;
+    }
+
+    /* 03 */
+    .ops-attendance {
+        padding: 64px 0;
+        background: var(--blue-tint);
+    }
+
+    .ops-attendance .ops-feature__head {
+        margin-bottom: 32px;
+    }
+
+    .ops-flow {
+        display: block;
+        padding: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .ops-flow__item--phone .ops-flow__screen {
+        width: 85%;
+        max-width: 320px;
+        margin-inline: auto;
+        border-radius: 0;
+    }
+
+    .ops-flow__item--pc {
+        margin-top: 32px;
+    }
+
+    .ops-flow__pc {
+        padding-top: 0;
+    }
+
+    /* 04 */
+    .ops-notice {
+        padding: 64px 0;
+    }
+
+    .ops-notice .ops-feature__head {
+        margin-bottom: 32px;
+    }
+
+    .ops-notice__steps {
+        display: flex !important;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .ops-notice__steps li {
+        padding: 16px 0;
+        font-size: 23px;
+        font-weight: 700;
+        line-height: 1.45;
+    }
+
+    .ops-notice__num {
+        display: block;
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: var(--main);
+    }
+
+    /* 05 */
+    .ops-record {
+        padding: 64px 0;
+    }
+
+    .ops-record__head {
+        gap: 18px;
+        margin-bottom: 32px;
+    }
+
+    .ops-record__desc {
+        font-size: 17px;
+    }
+
+    .ops-record__note {
+        margin-top: 32px;
+        font-size: 15px;
+        line-height: 1.45;
+        color: var(--gray);
+    }
+
+    /* 06 */
+    .ops-cta {
+        padding: 56px 0;
+    }
+
+    .ops-cta__inner {
+        display: block;
+    }
+
+    .ops-cta__text {
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .ops-cta__title {
+        font-size: 30px;
+        white-space: normal;
+    }
+
+    .ops-cta__actions {
+        flex-direction: column;
+    }
+}
+
+/* 좁은 PC 화면: 큰 글자와 목업이 넘치지 않도록 */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .ops-hero__title { font-size: 48px; }
+    .ops-brand__inner { gap: 40px; }
+    .ops-brand__body { flex-basis: 400px; }
+    .ops-brand__title { font-size: 38px; }
+    .ops-feature__head { gap: 60px; }
+    .ops-feature__title { font-size: 38px; }
+    .ops-flow { padding: 36px; }
+    .ops-flow__who { font-size: 15px; }
+    .ops-flow__what { font-size: 17px; }
+    .ops-flow__connector { width: 44px; margin-right: 5px; }
+    .ops-notice__item figcaption { font-size: 19px; }
+    .ops-cta__title { font-size: 34px; }
+    .ops-pick__item { padding-left: 10px; font-size: 14px; }
+    .ops-pick__icon { left: 10px; }
+    .ops-pick__check { right: 8px; }
+}

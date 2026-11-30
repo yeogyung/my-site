@@ -3,354 +3,356 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>회사소개 - 돌봄다리</title>
-    <meta name="description" content="돌봄을 연결하는 다리, 돌봄다리. 장기요양기관 종사자를 위한 AI 기반 업무 지원 솔루션입니다.">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌉</text></svg>">
-    
-    <style>
-        :root {
-            --primary-navy: #1A365D;
-            --primary-blue: #3182CE;
-            --primary-light: #63B3ED;
-            --accent-green: #38A169;
-            --bg-light: #F7FAFC;
-            --bg-blue-light: #EBF8FF;
-            --bg-cream: #FFFAF5;
-            --text-dark: #2D3748;
-            --text-gray: #718096;
-            --white: #FFFFFF;
-            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
-            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
-            --radius-md: 16px;
-            --radius-lg: 24px;
-            --radius-xl: 32px;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Noto Sans KR', sans-serif; color: var(--text-dark); line-height: 1.7; }
+    <title>회사 소개 - 돌봄다리</title>
+    <meta name="description" content="일할 기회와 현장을, 하나의 연결로. 시니어의 일자리 탐색부터 기관의 현장 운영까지 잇는 돌봄다리의 생각과 걸어온 길을 소개합니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="회사 소개 - 돌봄다리">
+    <meta property="og:description" content="일할 기회와 현장을, 하나의 연결로. 돌봄다리의 생각과 걸어온 길을 소개합니다.">
+    <meta property="og:url" content="https://www.caretech.kr/about.html">
+    <meta property="og:image" content="https://www.caretech.kr/assets/img/home/partner-mou.jpg">
 
-        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05); }
-        .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--primary-navy); font-weight: 700; font-size: 1.4rem; }
-        .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-light)); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
-        nav { display: flex; gap: 8px; }
-        nav a { text-decoration: none; color: var(--text-gray); font-weight: 500; padding: 10px 18px; border-radius: 8px; transition: all 0.2s; }
-        nav a:hover, nav a.active { color: var(--primary-blue); background: var(--bg-blue-light); }
-        .nav-cta { background: var(--primary-blue) !important; color: white !important; }
-
-        .page-hero { padding: 140px 24px 80px; background: linear-gradient(165deg, var(--bg-cream) 0%, var(--white) 100%); text-align: center; }
-        .page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--primary-navy); margin-bottom: 16px; }
-        .page-hero p { font-size: 1.15rem; color: var(--text-gray); max-width: 600px; margin: 0 auto; }
-
-        .section { padding: 100px 24px; }
-        .section-inner { max-width: 1280px; margin: 0 auto; }
-        .section-header { text-align: center; margin-bottom: 60px; }
-        .section-label { font-size: 0.85rem; font-weight: 600; color: var(--primary-blue); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
-        .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--primary-navy); margin-bottom: 12px; }
-
-        /* CEO Message */
-        .ceo-section { background: var(--bg-light); }
-        .ceo-content { display: grid; grid-template-columns: 300px 1fr; gap: 60px; align-items: start; max-width: 900px; margin: 0 auto; }
-        .ceo-image { background: linear-gradient(135deg, var(--primary-blue), var(--primary-light)); border-radius: var(--radius-lg); aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; color: white; text-align: center; font-size: 0.9rem; }
-        .ceo-message blockquote { font-size: 1.3rem; font-weight: 500; color: var(--primary-navy); line-height: 1.8; margin-bottom: 24px; padding-left: 24px; border-left: 4px solid var(--primary-blue); }
-        .ceo-message p { color: var(--text-gray); margin-bottom: 16px; line-height: 1.9; }
-        .ceo-signature { margin-top: 32px; display: flex; align-items: center; gap: 16px; }
-        .ceo-signature-text { font-weight: 700; color: var(--primary-navy); }
-        .ceo-signature-role { font-size: 0.9rem; color: var(--text-gray); }
-
-        /* Vision Mission */
-        .vision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 900px; margin: 0 auto 60px; }
-        .vision-card { background: var(--white); border-radius: var(--radius-lg); padding: 40px; text-align: center; box-shadow: var(--shadow-md); }
-        .vision-card.blue { border-top: 4px solid var(--primary-blue); }
-        .vision-card.green { border-top: 4px solid var(--accent-green); }
-        .vision-card h3 { font-size: 0.85rem; font-weight: 600; color: var(--text-gray); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
-        .vision-card p { font-size: 1.2rem; font-weight: 700; color: var(--primary-navy); line-height: 1.6; }
-
-        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-        .value-card { background: var(--white); border-radius: var(--radius-lg); padding: 32px; text-align: center; border: 1px solid rgba(0,0,0,0.06); transition: all 0.3s; }
-        .value-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-        .value-icon { font-size: 2.5rem; margin-bottom: 16px; }
-        .value-card h4 { font-size: 1.1rem; font-weight: 700; color: var(--primary-navy); margin-bottom: 8px; }
-        .value-card p { font-size: 0.9rem; color: var(--text-gray); }
-
-        /* Timeline */
-        .timeline-section { background: var(--bg-light); }
-        .timeline { max-width: 700px; margin: 0 auto; position: relative; }
-        .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--primary-blue); opacity: 0.3; transform: translateX(-50%); }
-        .timeline-item { display: flex; align-items: flex-start; margin-bottom: 40px; position: relative; }
-        .timeline-item:nth-child(odd) { flex-direction: row-reverse; text-align: right; }
-        .timeline-item:nth-child(odd) .timeline-content { padding-right: 40px; padding-left: 0; }
-        .timeline-item:nth-child(even) .timeline-content { padding-left: 40px; }
-        .timeline-dot { width: 16px; height: 16px; background: var(--primary-blue); border-radius: 50%; position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; }
-        .timeline-content { flex: 1; }
-        .timeline-date { font-size: 0.85rem; font-weight: 600; color: var(--primary-blue); margin-bottom: 4px; }
-        .timeline-title { font-size: 1rem; font-weight: 700; color: var(--primary-navy); margin-bottom: 4px; }
-        .timeline-desc { font-size: 0.9rem; color: var(--text-gray); }
-
-        /* Contact Info */
-        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 900px; margin: 0 auto; }
-        .contact-info { background: var(--white); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-md); }
-        .contact-info h3 { font-size: 1.2rem; font-weight: 700; color: var(--primary-navy); margin-bottom: 24px; }
-        .contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
-        .contact-icon { width: 40px; height: 40px; background: var(--bg-blue-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
-        .contact-text strong { display: block; font-size: 0.85rem; color: var(--text-gray); margin-bottom: 2px; }
-        .contact-text span { color: var(--text-dark); }
-        .map-placeholder { background: linear-gradient(135deg, var(--bg-light), #E2E8F0); border-radius: var(--radius-lg); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: var(--text-gray); text-align: center; }
-
-        footer { background: var(--primary-navy); color: white; padding: 48px 24px; }
-        .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
-        .footer-logo { display: flex; align-items: center; gap: 10px; color: white; text-decoration: none; font-weight: 700; }
-        .footer-logo .logo-icon { background: rgba(255,255,255,0.2); }
-        .footer-links { display: flex; gap: 32px; }
-        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; }
-        .footer-copyright { font-size: 0.85rem; opacity: 0.5; }
-
-        @media (max-width: 1024px) {
-            .ceo-content { grid-template-columns: 1fr; max-width: 600px; }
-            .ceo-image { max-width: 250px; margin: 0 auto; }
-            .vision-grid, .values-grid, .contact-grid { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 768px) {
-            nav { display: none; }
-            .timeline::before { left: 20px; }
-            .timeline-item, .timeline-item:nth-child(odd) { flex-direction: column; text-align: left; padding-left: 50px; }
-            .timeline-item:nth-child(odd) .timeline-content, .timeline-item:nth-child(even) .timeline-content { padding: 0; }
-            .timeline-dot { left: 20px; }
-            .footer-inner { flex-direction: column; text-align: center; }
-            .footer-links { flex-wrap: wrap; justify-content: center; }
-        }
-    
-        /* ==================== FOOTER: 사업자 정보 ==================== */
-        .footer-biz {
-            max-width: 1280px;
-            margin: 32px auto 0;
-            padding-top: 24px;
-            border-top: 1px solid rgba(255,255,255,0.12);
-            font-size: 0.8rem;
-            line-height: 1.9;
-            color: rgba(255,255,255,0.5);
-            text-align: left;
-        }
-        .footer-biz strong { font-weight: 600; color: rgba(255,255,255,0.7); margin-right: 6px; }
-        .footer-biz .sep { margin: 0 10px; opacity: 0.3; }
-        @media (max-width: 640px) {
-            .footer-biz { font-size: 0.75rem; text-align: center; }
-            .footer-biz .sep { display: none; }
-            .footer-biz span { display: block; }
-        }
-</style>
+    <link rel="icon" type="image/svg+xml" href="assets/img/common/favicon.svg">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/about.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <header>
-        <div class="header-inner">
-            <a href="index.html" class="logo"><div class="logo-icon">🌉</div><span>돌봄다리</span></a>
-            <nav>
-                <a href="index.html">홈</a>
-                <a href="service-matching.html">서비스</a>
-                <a href="#" class="active">회사소개</a>
-                <a href="support.html">고객지원</a>
-                <a href="contact.html" class="nav-cta">문의하기</a>
+    <!-- 공통 헤더 -->
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="site-header__brand" href="index.html" aria-label="돌봄다리 홈">
+                <img src="assets/img/common/logo.svg" alt="돌봄다리" width="130" height="36">
+            </a>
+
+            <nav class="gnb" aria-label="주 메뉴">
+                <div class="gnb__item gnb__item--has-sub">
+                    <button type="button" class="gnb__link" aria-expanded="false" aria-controls="gnb-sub-business">사업 영역 ▾</button>
+                    <div class="gnb__sub" id="gnb-sub-business">
+                        <a class="gnb__link" href="business.html">사업 소개</a>
+                        <a class="gnb__link" href="jobs.html">구인구직</a>
+                        <a class="gnb__link" href="operations.html">운영관리</a>
+                    </div>
+                </div>
+                <a class="gnb__link" href="partnership.html">기업·기관 협력</a>
+                <a class="gnb__link" href="adoption.html">도입 안내</a>
+                <a class="gnb__link" href="about.html" aria-current="page">회사 소개</a>
             </nav>
+            <a class="btn btn--sm" href="contact.html">문의하기</a>
+
+            <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav">
+                <img src="assets/img/common/icon-menu.svg" alt="" width="24" height="24">
+            </button>
         </div>
+
+        <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴">
+            <p class="mobile-nav__label">사업 영역</p>
+            <a class="mobile-nav__link mobile-nav__link--sub" href="business.html">사업 소개</a>
+            <a class="mobile-nav__link mobile-nav__link--sub" href="jobs.html">구인구직</a>
+            <a class="mobile-nav__link mobile-nav__link--sub" href="operations.html">운영관리</a>
+            <hr class="mobile-nav__divider">
+            <a class="mobile-nav__link" href="partnership.html">기업·기관 협력</a>
+            <a class="mobile-nav__link" href="adoption.html">도입 안내</a>
+            <a class="mobile-nav__link" href="about.html" aria-current="page">회사 소개</a>
+            <a class="mobile-nav__link" href="contact.html">문의하기</a>
+        </nav>
     </header>
 
-    <section class="page-hero">
-        <h1>돌봄을 연결하는 다리</h1>
-        <p>장기요양기관 종사자를 위한 AI 기반 업무 지원 솔루션, 돌봄다리입니다.</p>
-    </section>
-
-    <!-- CEO Message -->
-    <section class="section ceo-section">
-        <div class="section-inner">
-            <div class="section-header">
-                <div class="section-label">CEO Message</div>
-                <h2 class="section-title">대표 인사말</h2>
-            </div>
-            <div class="ceo-content">
-                <div class="ceo-image" style="overflow: hidden;">
-                    <img src="images/ceo-profile.jpg?v=b05aebf1" alt="박여경 대표" style="width: 100%; height: 100%; object-fit: cover;">
+    <main>
+        <!-- 01 브랜드의 약속 -->
+        <section class="about-hero">
+            <div class="container about-hero__inner">
+                <div class="about-hero__text">
+                    <p class="about-hero__eyebrow">돌봄다리 소개</p>
+                    <h1 class="about-hero__title">일할 기회와 현장을,<br><em>하나의 연결로.</em></h1>
+                    <p class="about-hero__desc">시니어의 일자리 탐색부터 기관의 현장 운영까지.<br>사람과 일이 이어지는 과정을 더 쉽고 체계적으로 만듭니다.</p>
                 </div>
-                <div class="ceo-message">
-                    <blockquote>
-                        "2주 동안 요양보호사 선생님을 구합니다.<br>
-                         일하며 물어볼 곳이 없어 30분동안 검색합니다"
-                    </blockquote>
-                    <p>재가복지 현장에서 일하시는 분들이 매일 겪는 일입니다.</p>
-                    <p>저희 팀은 직접 현장을 찾아갔습니다. 서울 OOO 재가복지기관부터 전주·완주 지역 장기요양기관까지. 경력 10년 차 기관장님도, 8개월 차 신입 사회복지사도 똑같은 어려움을 겪고 계셨습니다.</p>
-                    <p>14일이 걸려도 맞는 사람을 못 찾는 채용의 어려움, 카톡방에 묻혀버리는 중요한 공지들, 매번 찾아봐야 하는 복잡한 법령과 고시...</p>
-                    <p>그래서 만들었습니다. 인력 매칭, 커뮤니티, AI 법령 검색까지. 현장의 고민을 하나씩 해결하는 통합 솔루션. 그게 돌봄다리가 드리고 싶은 가치입니다.</p>
-                    <div class="ceo-signature">
-                        <div>
-                            <div class="ceo-signature-text">박여경</div>
-                            <div class="ceo-signature-role">돌봄다리 대표</div>
+                <img class="about-hero__symbol pc-only" src="assets/img/about/symbol.svg" alt="돌봄다리 공식 심볼" width="240" height="196">
+            </div>
+        </section>
+
+        <!-- 02 돌봄다리라는 이름 -->
+        <section class="about-why">
+            <div class="container">
+                <div class="about-head">
+                    <p class="about-eyebrow">WHY CAREBRIDGE</p>
+                    <h2 class="about-head__title">사람과 기관 사이,<br>필요한 연결을 만듭니다.</h2>
+                    <p class="about-head__desc">일하고 싶은 마음과 일할 수 있는 환경 사이.<br>돌봄다리는 돌봄과 일자리, 어르신과 기관, 모집과 현장을 잇는 다리입니다.</p>
+                </div>
+                <ul class="about-why__list">
+                    <li class="about-value">
+                        <p class="about-value__number">01 / PEOPLE</p>
+                        <h3 class="about-value__title">사람 중심</h3>
+                        <p class="about-value__body">디지털에 익숙하지 않아도<br>필요한 기회를 쉽게 발견하도록.</p>
+                    </li>
+                    <li class="about-value">
+                        <p class="about-value__number">02 / FIELD</p>
+                        <h3 class="about-value__title">현장 중심</h3>
+                        <p class="about-value__body">기관의 업무 흐름을 이해하고<br>현장에서 필요한 일을 돕도록.</p>
+                    </li>
+                    <li class="about-value">
+                        <p class="about-value__number">03 / CONNECTION</p>
+                        <h3 class="about-value__title">지속 가능한 연결</h3>
+                        <p class="about-value__body">정보 전달부터 확인과 기록까지<br>연결이 이어질 수 있도록.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 03 우리가 기술을 만드는 방식 -->
+        <section class="about-principles">
+            <div class="container">
+                <div class="about-head">
+                    <p class="about-eyebrow">OUR PRINCIPLES</p>
+                    <h2 class="about-head__title">더 쉬운 기술을 넘어,<br>더 나은 현장을 생각합니다.</h2>
+                </div>
+                <ol class="about-rows">
+                    <li class="about-row">
+                        <p class="about-row__number">01</p>
+                        <div class="about-row__text">
+                            <h3 class="about-row__title">현장에서 시작합니다.</h3>
+                            <p class="about-row__body">현장의 목소리와 실제 업무 흐름, 기관마다 다른 운영 환경을 먼저 살핍니다.</p>
+                        </div>
+                    </li>
+                    <li class="about-row">
+                        <p class="about-row__number">02</p>
+                        <div class="about-row__text">
+                            <h3 class="about-row__title">쉬운 경험을 고민합니다.</h3>
+                            <p class="about-row__body">디지털에 익숙하지 않은 시니어도 이해하고 사용할 수 있는 경험을 만듭니다.</p>
+                        </div>
+                    </li>
+                    <li class="about-row">
+                        <p class="about-row__number">03</p>
+                        <div class="about-row__text">
+                            <h3 class="about-row__title">사람의 판단을 존중합니다.</h3>
+                            <p class="about-row__body">기술은 업무를 돕는 도구입니다. 최종 판단은 기관과 담당자의 몫으로 존중합니다.</p>
+                        </div>
+                    </li>
+                    <li class="about-row">
+                        <p class="about-row__number">04</p>
+                        <div class="about-row__text">
+                            <h3 class="about-row__title">신뢰를 기본으로 합니다.</h3>
+                            <p class="about-row__body">개인정보와 현장의 기록을 신중하게 다루고, 책임 있게 정보를 활용합니다.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 04 연결을 실현하는 서비스 -->
+        <section class="about-services">
+            <div class="container">
+                <div class="about-head">
+                    <p class="about-eyebrow">OUR SERVICES</p>
+                    <h2 class="about-head__title">하나의 생각,<br>두 가지 서비스.</h2>
+                    <p class="about-head__desc">시니어에게는 일할 기회를, 기관에는 더 나은 업무 환경을 연결합니다.</p>
+                </div>
+                <div class="about-services__list">
+                    <a class="about-service" href="jobs.html">
+                        <img class="about-service__icon" src="assets/img/common/icon-service-jobs.webp" alt="" width="112" height="112" loading="lazy">
+                        <h3 class="about-service__name">시니어 구인구직 <img src="assets/img/common/arrow-up-right.svg" alt="" width="25" height="25"></h3>
+                        <p class="about-service__desc">나에게 맞는 일자리 정보를 쉽게 발견하고,<br>새로운 기회를 찾을 수 있도록 돕습니다.</p>
+                    </a>
+                    <a class="about-service about-service--operations" href="operations.html">
+                        <img class="about-service__icon" src="assets/img/common/icon-service-operations.webp" alt="" width="112" height="112" loading="lazy">
+                        <h3 class="about-service__name">노인일자리 운영관리 <img src="assets/img/common/arrow-up-right.svg" alt="" width="25" height="25"></h3>
+                        <p class="about-service__desc">출결·공지·소통·기록을 하나의 흐름으로.<br>담당자가 현장에 더 집중할 수 있게 합니다.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 현장에서 쌓아온 기록 -->
+        <section class="about-journey">
+            <div class="container">
+                <div class="about-head about-head--center">
+                    <p class="about-eyebrow">OUR JOURNEY</p>
+                    <h2 class="about-head__title">작은 시작에서,<br>현장의 변화로.</h2>
+                </div>
+
+                <figure class="about-record">
+                    <div class="about-record__body">
+                        <ul class="about-metrics">
+                            <li class="about-metric about-metric--primary">
+                                <p class="about-metric__number">115</p>
+                                <p class="about-metric__title">AI 챗봇 도입 기관</p>
+                                <p class="about-metric__note">장기요양기관 실무 지원</p>
+                            </li>
+                            <li class="about-metric">
+                                <p class="about-metric__number">123</p>
+                                <p class="about-metric__title">도입 협약 기관</p>
+                                <p class="about-metric__note">전주·완주 장기요양기관</p>
+                            </li>
+                            <li class="about-metric">
+                                <p class="about-metric__number">4</p>
+                                <p class="about-metric__title">등록 지식재산권</p>
+                                <p class="about-metric__note">특허 2건 · 상표권 2건</p>
+                            </li>
+                        </ul>
+                        <div class="about-record__photo">
+                            <img src="assets/img/home/partner-mou.jpg" alt="서대문시니어클럽 · 돌봄다리 실증 업무 협약식 단체 사진" width="1600" height="1200" loading="lazy">
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <figcaption class="about-record__caption">도입·협약 기록과 서대문시니어클럽 실증 협약 사진</figcaption>
+                </figure>
 
-    <!-- Vision & Mission -->
-    <section class="section">
-        <div class="section-inner">
-            <div class="section-header">
-                <div class="section-label">Vision & Mission</div>
-                <h2 class="section-title">비전과 미션</h2>
-            </div>
-            <div class="vision-grid">
-                <div class="vision-card blue">
-                    <h3>Vision</h3>
-                    <p>"모든 돌봄 현장이<br>전문성에 집중할 수 있는 세상"</p>
-                </div>
-                <div class="vision-card green">
-                    <h3>Mission</h3>
-                    <p>"기술로 행정 장벽을 낮추고,<br>사람 사이의 돌봄을 연결합니다."</p>
-                </div>
-            </div>
-            <div class="values-grid">
-                <div class="value-card">
-                    <div class="value-icon">🎯</div>
-                    <h4>현장 중심</h4>
-                    <p>책상에서 만든 솔루션이 아닙니다. 현장의 목소리에서 시작합니다.</p>
-                </div>
-                <div class="value-card">
-                    <div class="value-icon">✅</div>
-                    <h4>정확한 정보</h4>
-                    <p>추측이 아닌 근거. 공단 고시와 법령을 기반으로 답합니다.</p>
-                </div>
-                <div class="value-card">
-                    <div class="value-icon">💚</div>
-                    <h4>지속 가능한 돌봄</h4>
-                    <p>종사자가 지치지 않아야, 어르신도 행복합니다.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+                <ol class="about-rows about-rows--history">
+                    <li class="about-row">
+                        <p class="about-row__number">2024</p>
+                        <div class="about-row__text">
+                            <h3 class="about-row__title">연구의 시작</h3>
+                            <p class="about-row__body">과학기술정보통신부 공공기술기반 시장연계 창업탐색지원사업 선정<br>현장의 문제를 풀기 위한 R&amp;D 연구 시작</p>
+                        </div>
+                    </li>
+                    <li class="about-row">
+                        <p class="about-row__number">2025</p>
+                        <div class="about-row__text">
+                            <h3 class="about-row__title">서비스와 기술의 확장</h3>
+                            <p class="about-row__body">7월 돌봄다리 설립 · 중소벤처기업부 창업중심대학지원사업 선정<br>요양·간병 구인구직 서비스 운영 및 장기요양기관 실무 AI 챗봇 출시<br>전주·완주 장기요양기관 도입 협약 · 특허 2건 및 상표권 2건 등록</p>
+                        </div>
+                    </li>
+                    <li class="about-row">
+                        <p class="about-row__number">2026</p>
+                        <div class="about-row__text">
+                            <h3 class="about-row__title">현장과 함께하는 성장</h3>
+                            <p class="about-row__body">중소벤처기업부 초기창업패키지 선정<br>노인일자리 운영관리 서비스 운영<br>서대문시니어클럽 운영관리 실증 협약</p>
+                        </div>
+                    </li>
+                </ol>
 
-    <!-- Timeline -->
-    <section class="section timeline-section">
-        <div class="section-inner">
-            <div class="section-header">
-                <div class="section-label">History</div>
-                <h2 class="section-title">연혁</h2>
+                <p class="about-journey__company pc-only"><span>돌봄다리 (CareBridge)</span><span>대표 박여경</span><span>설립 2025년 7월</span></p>
+                <p class="about-journey__company mo-only">돌봄다리 (CareBridge)<br>대표 박여경 · 설립 2025년 7월</p>
             </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">2025.12</div>
-                        <div class="timeline-title">자사 솔루션 3종 출시</div>
-                        <div class="timeline-desc">보호사 매칭, 장기요양 법령 및 지침 AI, 커뮤니티</div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">2025.03</div>
-                        <div class="timeline-title">전주/완주 장기요양기관연합회 협약</div>
-                        <div class="timeline-desc">협회 소속 기관 테스트베드 파트너십 체결</div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">2025.01</div>
-                        <div class="timeline-title">이노폴리스특구 연구과제 수행</div>
-                        <div class="timeline-desc">LLM 기반 수급자 사례관리 자동화 솔루션 개발</div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">2024.3</div>
-                        <div class="timeline-title">과기부 공공기술기반 R&D 과제수행</div>
-                        <div class="timeline-desc">AI 성향 분석 매칭 알고리즘 개발</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Info -->
-    <section class="section">
-        <div class="section-inner">
-            <div class="section-header">
-                <div class="section-label">Contact</div>
-                <h2 class="section-title">오시는 길</h2>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h3>연락처</h3>
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div class="contact-text">
-                            <strong>주소</strong>
-                            <span>서울특별시 서대문구 성산로 512-42, 2층 201호<br>(대신동, 이화 스타트업 이룸센터)</span>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div class="contact-text">
-                            <strong>이메일</strong>
-                            <span>carebridges.corp@gmail.com</span>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📞</div>
-                        <div class="contact-text">
-                            <strong>전화</strong>
-                            <span>010-4363-0412</span>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">🚇</div>
-                        <div class="contact-text">
-                            <strong>교통편</strong>
-                            <span>지하철 2호선 신촌역 인근</span>
-                        </div>
-                    </div>
+        <!-- 06 인증 및 지식재산권 -->
+        <section class="about-credentials">
+            <div class="container">
+                <div class="about-head">
+                    <p class="about-eyebrow">CREDENTIALS</p>
+                    <h2 class="about-head__title">신뢰를 확인하는 자료</h2>
+                    <p class="about-head__desc">돌봄 서비스 관련 특허와 상표 등록 내역, 사업 관련 서류를 확인할 수 있습니다.</p>
                 </div>
-                <div class="map-placeholder" style="padding: 0; overflow: hidden;">
-                    <iframe
-                        src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%84%B1%EC%82%B0%EB%A1%9C%20512-42&hl=ko&z=17&output=embed"
-                        title="돌봄테크 위치 지도"
-                        style="width: 100%; height: 100%; border: 0;"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <footer>
-        <div class="footer-inner">
-            <a href="index.html" class="footer-logo"><div class="logo-icon">🌉</div><span>돌봄다리</span></a>
-            <div class="footer-links">
-                <a href="index.html">홈</a>
-                <a href="#">회사소개</a>
-                <a href="service-matching.html">서비스</a>
-                <a href="support.html">고객지원</a>
+                <!-- 서류 확대 보기: data-doc-group이 같은 링크끼리 이전/다음으로 묶입니다 (문서 순서 = 마크업 순서) -->
+                <ul class="about-certs">
+                    <li>
+                        <a class="about-cert" href="assets/img/about/doc-patent-cert-case.jpg" aria-haspopup="dialog"
+                            data-doc-group="patent" data-doc-title="특허증" data-doc-subtitle="돌봄 서비스 사례 관리 시스템" data-doc-date="2026.01.07">
+                            <img class="about-cert__thumb" src="assets/img/about/thumb-patent.jpg" alt="특허증 미리보기" width="450" height="570" loading="lazy">
+                            <span class="about-cert__title">특허</span>
+                            <span class="about-cert__desc">등록 특허 2건</span>
+                            <span class="sr-only">서류 크게 보기</span>
+                        </a>
+                        <a hidden href="assets/img/about/doc-patent-cert-matching.jpg"
+                            data-doc-group="patent" data-doc-title="특허증" data-doc-subtitle="생성형 AI 돌봄 서비스 매칭 시스템" data-doc-date="2026.01.20">특허증 · 생성형 AI 돌봄 서비스 매칭 시스템</a>
+                        <a hidden href="assets/img/about/doc-patent-register-case.jpg"
+                            data-doc-group="patent" data-doc-title="특허등록원부" data-doc-subtitle="돌봄 서비스 사례 관리 시스템">특허등록원부 · 돌봄 서비스 사례 관리 시스템</a>
+                        <a hidden href="assets/img/about/doc-patent-register-matching.jpg"
+                            data-doc-group="patent" data-doc-title="특허등록원부" data-doc-subtitle="생성형 AI 돌봄 서비스 매칭 시스템">특허등록원부 · 생성형 AI 돌봄 서비스 매칭 시스템</a>
+                    </li>
+                    <li>
+                        <a class="about-cert" href="assets/img/about/doc-trademark-cert-35.jpg" aria-haspopup="dialog"
+                            data-doc-group="trademark" data-doc-title="상표등록증" data-doc-subtitle="제35류 · 직업소개업 등" data-doc-date="2026.01.26">
+                            <img class="about-cert__thumb" src="assets/img/about/thumb-trademark.jpg" alt="상표등록증 미리보기" width="450" height="570" loading="lazy">
+                            <span class="about-cert__title">상표권</span>
+                            <span class="about-cert__desc">등록 상표권 2건</span>
+                            <span class="sr-only">서류 크게 보기</span>
+                        </a>
+                        <a hidden href="assets/img/about/doc-trademark-cert-38.jpg"
+                            data-doc-group="trademark" data-doc-title="상표등록증" data-doc-subtitle="제38류 · 모바일 인터넷플랫폼 접속제공업 등" data-doc-date="2025.10.14">상표등록증 · 제38류</a>
+                        <a hidden href="assets/img/about/doc-trademark-register-35.jpg"
+                            data-doc-group="trademark" data-doc-title="상표등록원부" data-doc-subtitle="제35류 · 직업소개업 등">상표등록원부 · 제35류</a>
+                    </li>
+                    <li>
+                        <a class="about-cert" href="assets/img/about/doc-women-interview.jpg" aria-haspopup="dialog"
+                            data-doc-group="women" data-doc-title="여성기업 현장조사 면담확인서" data-doc-subtitle="여성기업 확인 절차 관련 서류">
+                            <img class="about-cert__thumb" src="assets/img/about/thumb-women.jpg" alt="여성기업 현장조사 면담확인서 미리보기" width="450" height="570" loading="lazy">
+                            <span class="about-cert__title">여성기업</span>
+                            <span class="about-cert__desc">현장조사 면담확인서</span>
+                            <span class="sr-only">서류 크게 보기</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="about-cert" href="assets/img/about/doc-jobinfo-report-1.jpg" aria-haspopup="dialog"
+                            data-doc-group="jobinfo" data-doc-title="직업정보제공 사업신고서" data-doc-subtitle="돌봄테크 · 직업정보제공사업 신고 양식">
+                            <img class="about-cert__thumb" src="assets/img/about/thumb-jobinfo.jpg" alt="직업정보제공 사업신고서 미리보기" width="450" height="570" loading="lazy">
+                            <span class="about-cert__title">직업정보제공사업</span>
+                            <span class="about-cert__desc">직업정보제공 사업신고서</span>
+                            <span class="sr-only">서류 크게 보기</span>
+                        </a>
+                        <a hidden href="assets/img/about/doc-jobinfo-report-2.jpg"
+                            data-doc-group="jobinfo" data-doc-title="직업정보제공 사업신고서" data-doc-subtitle="신고 안내 및 기재 요령">직업정보제공 사업신고서 · 신고 안내 및 기재 요령</a>
+                    </li>
+                </ul>
+
+                <p class="about-credentials__note mo-only">서류 공개 시 주소 등 중요 정보는 가림 처리합니다.</p>
             </div>
-            <div class="footer-copyright">© 2025 돌봄다리. All rights reserved.</div>
+        </section>
+
+        <!-- 07 더 많은 연결을 향해 -->
+        <section class="about-vision">
+            <div class="container about-vision__inner">
+                <p class="about-vision__eyebrow">OUR VISION</p>
+                <h2 class="about-vision__title">더 나은 시니어 일자리 환경.<br>돌봄다리가 그 사이를 <br class="mo-only">잇겠습니다.</h2>
+                <p class="about-vision__desc">하나의 현장에서 시작해, 더 많은 연결로.<br>실제 이용 경험을 바탕으로 더 편리한 서비스를 만들어갑니다.</p>
+                <a class="btn" href="contact.html">돌봄다리와 함께하기</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 06 서류 확대 보기 -->
+    <dialog class="about-doc" id="about-doc" aria-labelledby="about-doc-title">
+        <div class="about-doc__panel">
+            <div class="about-doc__head">
+                <div class="about-doc__info">
+                    <h2 class="about-doc__title" id="about-doc-title"></h2>
+                    <p class="about-doc__subtitle"></p>
+                    <p class="about-doc__date" hidden></p>
+                </div>
+                <button type="button" class="about-doc__btn about-doc__close">닫기</button>
+            </div>
+            <div class="about-doc__figure">
+                <img class="about-doc__image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="980" height="1385">
+            </div>
+            <div class="about-doc__nav" hidden>
+                <button type="button" class="about-doc__btn about-doc__prev">이전</button>
+                <p class="about-doc__count" aria-live="polite"></p>
+                <button type="button" class="about-doc__btn about-doc__next">다음</button>
+            </div>
         </div>
-        <div class="footer-biz">
-            <p>
-                <span><strong>상호</strong>돌봄테크</span><span class="sep">|</span>
-                <span><strong>대표자</strong>박여경</span><span class="sep">|</span>
-                <span><strong>사업자등록번호</strong>408-32-54225</span>
-            </p>
-            <p>
-                <span><strong>주소</strong>서울특별시 서대문구 성산로 512-42, 2층 201호 (대신동, 이화 스타트업 이룸센터)</span>
-            </p>
-            <p>
-                <span><strong>이메일</strong>carebridges.corp@gmail.com</span><span class="sep">|</span>
-                <span><strong>전화</strong>010-4363-0412</span><span class="sep">|</span>
-                <span><strong>업종</strong>정보통신업 · 광고 대행업 · 고용 알선업</span>
-            </p>
+    </dialog>
+
+    <!-- 공통 푸터 -->
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <a class="site-footer__brand" href="index.html" aria-label="돌봄다리 홈">
+                <img src="assets/img/common/logo.svg" alt="돌봄다리" width="130" height="36">
+            </a>
+            <p class="site-footer__tagline">시니어 구인구직과 노인일자리 운영관리</p>
+            <ul class="site-footer__nav">
+                <li><a href="business.html">사업 영역</a></li>
+                <li><a href="jobs.html">구인구직</a></li>
+                <li><a href="operations.html">운영관리</a></li>
+                <li><a href="partnership.html">기업·기관 협력</a></li>
+                <li><a href="adoption.html">도입 안내</a></li>
+                <li><a href="contact.html">문의</a></li>
+            </ul>
+            <ul class="site-footer__legal">
+                <li><a href="terms.html">이용약관</a></li>
+                <li><a href="privacy.html">개인정보처리방침</a></li>
+            </ul>
+            <address class="site-footer__info">
+                상호 돌봄테크<span class="sep">·</span>대표 박여경<span class="sep pc-only">·</span><br class="mo-only">사업자등록번호 408-32-54225<br>
+                <span class="pc-only">주소: 서울특별시 서대문구 성산로 512-42 이화스타트업 이룸센터 201호<br>
+                전화번호: 063-223-1202<span class="sep">·</span>이메일: <a href="mailto:carebridges.corp@gmail.com">carebridges.corp@gmail.com</a><br></span>
+                © 돌봄테크. All rights reserved.
+            </address>
         </div>
     </footer>
+
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/about.js"></script>
 </body>
 </html>
