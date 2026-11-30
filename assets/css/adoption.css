@@ -203,47 +203,28 @@
     }
 
     /* 02 */
-    /* 시안은 번호·제목·설명을 흰 바탕에 넓게 띄워 놓아 휑했다.
-       단계마다 옅은 카드로 묶고, 번호와 제목을 한 줄에 놓는다. */
+    /* 배치는 시안 그대로(번호 → 제목 → 설명) 두고, 넓게 벌어져 있던 간격만 줄인다 */
     .adoption-steps {
         padding: 48px 0;
     }
 
     .adoption-steps__list {
         grid-template-columns: 1fr;
-        gap: 12px;
-        margin-top: 24px;
+        gap: 4px;
+        margin-top: 20px;
     }
 
     .adoption-step {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        align-items: center;
-        gap: 8px 12px;
-        padding: 20px;
-        border-radius: 16px;
-        background: var(--bg-soft);
-    }
-
-    .adoption-step__num {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: var(--main);
-        font-size: 13px;
-        color: var(--white);
+        gap: 6px;
+        padding: 14px 0;
     }
 
     .adoption-step__title {
-        font-size: 22px;
-        line-height: 1.3;
+        font-size: 24px;
+        line-height: 1.35;
     }
 
     .adoption-step__desc {
-        grid-column: 1 / -1;
         font-size: 16px;
     }
 
