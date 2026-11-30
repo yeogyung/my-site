@@ -34,18 +34,29 @@
 }
 
 /* 번호 + 제목 + 설명 행 (원칙, 연혁 공통) */
+/* 번호(또는 연도)와 내용 목록.
+   시안은 번호가 16px로 작고 제목과 멀리 떨어져 있어 번호와 내용이 따로 놀아 보였다.
+   번호를 제목과 같은 크기의 파란색으로 키워 같은 줄(글자 밑선)에 맞추고, 행 사이에 구분선을 넣었다. */
+.about-rows {
+    border-bottom: 1px solid var(--subtle);
+}
+
 .about-row {
     display: flex;
-    align-items: flex-start;
-    gap: 48px;
+    align-items: baseline;
+    gap: 24px;
     padding: 32px 0;
+    border-top: 1px solid var(--subtle);
     line-height: 1.5;
 }
 
 .about-row__number {
-    flex: 0 0 96px;
-    font-size: 16px;
+    flex: 0 0 112px;
+    font-size: 30px;
     font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--main);
+    font-variant-numeric: tabular-nums;
 }
 
 .about-row__text {
@@ -555,11 +566,14 @@
 
     .about-row {
         flex-direction: column;
-        gap: 16px;
+        align-items: stretch;
+        gap: 8px;
+        padding: 24px 0;
     }
 
     .about-row__number {
         flex: none;
+        font-size: 20px;
     }
 
     .about-row__text {
