@@ -43,7 +43,7 @@
 
 .about-row {
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     gap: 40px;
     padding: 32px 0;
     border-top: 1px solid var(--subtle);
@@ -54,6 +54,9 @@
    (같은 목록 안의 숫자는 자릿수가 같아 제목 시작 위치가 어긋나지 않는다) */
 .about-row__number {
     flex: none;
+    /* 제목 첫 줄(30px × 1.5 = 45px)과 같은 줄 높이를 주어 숫자가 제목 줄의 세로 가운데에 오게 한다.
+       글자 밑선에 맞추면 작은 숫자가 아래로 처져 보인다. */
+    line-height: 45px;
     font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -563,6 +566,7 @@
     }
 
     .about-head__desc {
+        line-height: 1.5;
         font-size: 17px;
     }
 
