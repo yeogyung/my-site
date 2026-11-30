@@ -2,6 +2,14 @@
 (function () {
     var INQUIRY_EMAIL = 'carebridges.corp@gmail.com';
 
+    // 폼 자동 전송(Web3Forms) 액세스 키.
+    // https://web3forms.com 에서 문의를 받을 메일 주소로 키를 발급받아 아래 따옴표 안에 넣으면,
+    // "문의 보내기"를 누르는 즉시 그 주소로 문의 메일이 전송되고 접수 완료 화면이 나옵니다.
+    // 비워 두면 방문자의 메일 앱을 여는 방식으로 동작합니다.
+    // (이 키는 브라우저에 공개되어도 되는 값입니다. 정해진 메일 주소로만 전송됩니다.)
+    var WEB3FORMS_KEY = '';
+    var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+
     var form = document.getElementById('contact-form');
     if (!form) return;
 
@@ -129,22 +137,49 @@
     }
 
     // ======================================================================
-    // 문의 전송 — 폼 백엔드를 붙일 때는 이 함수만 바꾸면 됩니다.
+    // 문의 전송
     //
-    // 현재: 서버가 없어서 방문자의 메일 앱을 내용이 채워진 상태로 엽니다.
-    //       실제 전송은 방문자가 메일 앱에서 '보내기'를 눌러야 이뤄지므로
-    //       'mail-app'을 돌려주고, 화면에는 접수 완료가 아닌 안내 문구만 보여줍니다.
-    //
-    // 교체 시: fetch 등으로 data를 전송한 뒤 성공하면 'sent'로 resolve,
-    //          실패하면 reject 하세요. ('sent' → 접수 완료 화면, reject → 전송 오류 문구)
+    // WEB3FORMS_KEY가 있으면: 폼 내용을 Web3Forms로 보내 메일로 전달합니다.
+    //   성공 → 'sent' (접수 완료 화면), 실패 → reject (전송 오류 문구, 입력 내용 유지)
+    // 없으면: 방문자의 메일 앱을 내용이 채워진 상태로 엽니다. 실제 전송은 방문자가
+    //   메일 앱에서 '보내기'를 눌러야 이뤄지므로 'mail-app'을 돌려주고 안내 문구만 보여줍니다.
     //
     // data = { type: 문의 유형, fields: [{ name, label, value }], consent: true }
     // ======================================================================
-    function submitInquiry(data) {
-        return new Promise(function (resolve) {
-            api.openMailApp(buildMailtoUrl(data));
-            resolve('mail-app');
+    function buildPayload(data) {
+        var payload = {
+            access_key: WEB3FORMS_KEY,
+            subject: '[돌봄다리 문의] ' + data.type + ' - ' + valueOf(data, 'organization') + ' / ' + valueOf(data, 'name'),
+            from_name: '돌봄다리 홈페이지 문의',
+            '문의 유형': data.type
+        };
+
+        data.fields.forEach(function (field) {
+            payload[field.label] = field.value || '-';
         });
+        payload['개인정보 수집·이용 동의'] = data.consent ? '동의함' : '동의하지 않음';
+
+        return payload;
+    }
+
+    function submitInquiry(data) {
+        if (!WEB3FORMS_KEY) {
+            return new Promise(function (resolve) {
+                api.openMailApp(buildMailtoUrl(data));
+                resolve('mail-app');
+            });
+        }
+
+        return fetch(WEB3FORMS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(buildPayload(data))
+        })
+            .then(function (res) { return res.json(); })
+            .then(function (json) {
+                if (!json || !json.success) throw new Error('전송 실패');
+                return 'sent';
+            });
     }
 
     // ----------------------------------------------------------------------
@@ -203,6 +238,7 @@
         collectData: collectData,
         buildMailtoUrl: buildMailtoUrl,
         openMailApp: openMailApp,
+        buildPayload: buildPayload,
         submitInquiry: submitInquiry
     };
 })();
