@@ -306,7 +306,49 @@
 
     .jobs-guide__list {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 0;
+        border-bottom: 1px solid var(--subtle);
+    }
+
+    /* 시안은 큰 아이콘 아래에 글이 오는 세로 배치라 아이콘 오른쪽이 텅 비어 보였다.
+       아이콘을 줄여 왼쪽에 두고 글을 오른쪽에 놓아 화면 폭을 채운다. */
+    .jobs-step {
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+        padding: 24px 0;
+        border-top: 1px solid var(--subtle);
+    }
+
+    .jobs-step__icon {
+        flex: none;
+        width: 104px;
+        height: 104px;
+        border-radius: 20px;
+    }
+
+    .jobs-step__icon img {
+        width: 96px;
+        height: 96px;
+    }
+
+    .jobs-step__text {
+        flex: 1 1 0;
+        min-width: 0;
+        gap: 6px;
+    }
+
+    .jobs-step__num {
+        font-size: 13px;
+    }
+
+    .jobs-step__name {
+        font-size: 21px;
+        line-height: 1.35;
+    }
+
+    .jobs-step__desc {
+        font-size: 15px;
     }
 
     /* 03 */

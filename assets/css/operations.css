@@ -552,10 +552,16 @@
         gap: 28px;
     }
 
+    /* 시안은 심볼이 화면 폭을 꽉 채워 첫 화면을 통째로 차지했다. 글 위의 표식 정도로 줄인다. */
     .ops-brand__graphic {
         flex: none;
+        justify-content: flex-start;
         height: auto;
-        padding: 12px 0 18px;
+        padding: 0;
+    }
+
+    .ops-brand__graphic img {
+        width: 112px;
     }
 
     .ops-brand__body {
@@ -657,7 +663,8 @@
         width: 85%;
         max-width: 320px;
         margin-inline: auto;
-        border-radius: 0;
+        /* 이미지 파일(JPG)의 모서리에는 흰 바탕이 찍혀 있다. PC와 같은 둥근 모서리로 잘라 낸다. */
+        border-radius: 8.85% / 4.76%;
     }
 
     .ops-flow__item--pc {
@@ -677,22 +684,28 @@
         margin-bottom: 32px;
     }
 
+    /* 시안은 번호 아래에 두 줄 문장이 오고 단계 사이가 넓어 휑했다.
+       번호와 문장을 한 줄에 놓고 구분선으로 나눈다. */
     .ops-notice__steps {
         display: flex !important;
         flex-direction: column;
-        gap: 24px;
+        gap: 0;
+        border-bottom: 1px solid var(--subtle);
     }
 
     .ops-notice__steps li {
-        padding: 16px 0;
-        font-size: 23px;
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+        padding: 18px 0;
+        border-top: 1px solid var(--subtle);
+        font-size: 19px;
         font-weight: 700;
         line-height: 1.45;
     }
 
     .ops-notice__num {
-        display: block;
-        margin-bottom: 20px;
+        flex: none;
         font-size: 14px;
         color: var(--main);
     }

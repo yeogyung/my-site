@@ -643,17 +643,21 @@
 
     .about-services__list {
         grid-template-columns: 1fr;
-        gap: 48px;
+        gap: 36px;
         margin-top: 40px;
     }
 
+    /* 아이콘과 서비스명을 한 줄에 놓고 설명은 그 아래 전체 폭에 둔다 */
     .about-service {
-        gap: 20px;
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        align-items: center;
+        gap: 14px 16px;
     }
 
     .about-service__icon {
-        width: 96px;
-        height: 96px;
+        width: 64px;
+        height: 64px;
         border-width: 0.6px;
         border-radius: 12px;
     }
@@ -663,11 +667,15 @@
     }
 
     .about-service__name {
-        gap: 12px;
-        font-size: 27px;
+        gap: 10px;
+        font-size: clamp(18px, 5.6vw, 22px);
         font-weight: 700;
         line-height: 1.45;
         letter-spacing: 0;
+    }
+
+    .about-service__desc {
+        grid-column: 1 / -1;
     }
 
     .about-service__name img {

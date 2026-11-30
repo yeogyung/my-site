@@ -328,11 +328,24 @@
 
     .partnership-types__list {
         grid-template-columns: 1fr;
-        gap: 48px;
+        gap: 36px;
     }
 
+    /* 아이콘과 이름을 한 줄에 놓고 설명은 그 아래 전체 폭에 둔다 */
     .partnership-type {
-        gap: 17px;
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        align-items: center;
+        gap: 14px 14px;
+    }
+
+    .partnership-type__icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .partnership-type__desc {
+        grid-column: 1 / -1;
     }
 
     .partnership-type__name {
@@ -393,28 +406,50 @@
         text-align: left;
     }
 
+    /* 시안은 번호와 이름만 세로로 늘어놓아 휑했다.
+       PC에서 쓰는 단계 아이콘을 살려 왼쪽에 두고, 단계 사이는 구분선으로 나눈다. */
     .partnership-steps__list {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 0;
+        border-bottom: 1px solid var(--subtle);
     }
 
     .partnership-step {
-        align-items: stretch;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 0;
+        border-top: 1px solid var(--subtle);
         text-align: left;
     }
 
-    .partnership-step::after,
-    .partnership-step__icon {
+    .partnership-step::after {
         display: none;
     }
 
+    .partnership-step__icon {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+    }
+
+    .partnership-step__icon img {
+        width: 28px;
+        height: 28px;
+    }
+
     .partnership-step__text {
-        gap: 20px;
-        padding: 16px 0;
+        gap: 2px;
+        padding: 0;
+    }
+
+    .partnership-step__num {
+        font-size: 13px;
     }
 
     .partnership-step__name {
-        font-size: 23px;
+        font-size: 20px;
     }
 }
 

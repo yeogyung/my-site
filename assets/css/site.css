@@ -117,7 +117,7 @@ button {
     justify-content: center;
     height: 56px;
     padding: 16px 24px;
-    border-radius: 4px;
+    border-radius: 12px; /* 시안은 4px. 더 둥글게 조정 */
     background: var(--main);
     color: var(--white);
     font-size: 16px;
@@ -435,21 +435,23 @@ button {
     }
 
     /* 모바일 시안: 메뉴를 3개씩 두 줄로 */
+    /* 시안은 가운뎃점으로 이은 두 줄이라 오른쪽이 비어 보였다.
+       3칸 격자로 화면 폭에 고르게 펼치고 가운뎃점은 뺀다. */
     .site-footer__nav {
-        display: block;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px 12px;
+        width: 100%;
+        font-size: 14px;
     }
 
-    .site-footer__nav li {
-        display: inline;
-    }
-
-    .site-footer__nav li:nth-child(3)::after {
-        content: "\A";
-        white-space: pre;
-    }
-
-    .site-footer__nav li:nth-child(4)::before {
+    .site-footer__nav li + li::before {
         content: none;
+    }
+
+    .site-footer__nav a {
+        display: block;
+        padding: 6px 0;
     }
 }
 
