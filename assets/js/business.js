@@ -39,3 +39,28 @@
 
     observer.observe(map);
 })();
+
+// 시니어 구인구직: 공고 슬라이더 (화면에 들어왔을 때 워밍업 후 시작)
+(function () {
+    var screen = document.querySelector('.business-service__screen');
+    if (!screen) return;
+
+    var cards = screen.querySelectorAll('.business-service__card');
+    cards.forEach(function (img) {
+        img.loading = 'eager';
+    });
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+        screen.classList.add('is-ready');
+        return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        screen.classList.add('is-ready');
+    }, { threshold: 0.1 });
+
+    observer.observe(screen);
+})();

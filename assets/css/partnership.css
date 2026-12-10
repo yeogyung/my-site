@@ -393,10 +393,9 @@
         text-align: left;
     }
 
-    /* 진행 방법: 시안 배치 그대로(번호 → 이름, 아이콘 없음) 두고, 넓게 벌어져 있던 간격만 줄인다 */
     .partnership-steps__list {
         grid-template-columns: 1fr;
-        gap: 4px;
+        gap: 24px;
     }
 
     .partnership-step {
@@ -410,8 +409,8 @@
     }
 
     .partnership-step__text {
-        gap: 4px;
-        padding: 12px 0;
+        gap: 20px;
+        padding: 16px 0;
     }
 
     .partnership-step__name {

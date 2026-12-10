@@ -167,9 +167,9 @@
                     </figure>
                 </div>
                 <ol class="ops-notice__steps mo-only">
-                    <li><span class="ops-notice__num">01</span><span>대상을 정해 공지를 보냅니다.</span></li>
-                    <li><span class="ops-notice__num">02</span><span>읽음 현황을 확인합니다.</span></li>
-                    <li><span class="ops-notice__num">03</span><span>필요한 대상에게 다시 안내합니다.</span></li>
+                    <li><span class="ops-notice__num">01</span><span>대상을 정해<br/>공지를 보냅니다.</span></li>
+                    <li><span class="ops-notice__num">02</span><span>읽음 현황을<br/>확인합니다.</span></li>
+                    <li><span class="ops-notice__num">03</span><span>필요한 대상에게<br/>다시 안내합니다.</span></li>
                 </ol>
             </div>
         </section>
@@ -202,28 +202,32 @@
                 </div>
                 <div class="ops-pick pc-only">
                     <p class="ops-pick__title">사용할 기능 선택</p>
-                    <ul class="ops-pick__list">
-                        <li class="ops-pick__item is-on">
+                    <div class="ops-pick__list">
+                        <label class="ops-pick__item">
+                            <input class="ops-pick__input" type="checkbox" value="attendance" checked>
                             <img class="ops-pick__icon" src="assets/img/operations/icon-attendance.svg" alt="" width="30" height="30" loading="lazy">
-                            <img class="ops-pick__check" src="assets/img/operations/icon-check-on.svg" alt="선택됨" width="18" height="18" loading="lazy">
+                            <span class="ops-pick__check" aria-hidden="true"></span>
                             출결 관리
-                        </li>
-                        <li class="ops-pick__item is-on">
+                        </label>
+                        <label class="ops-pick__item">
+                            <input class="ops-pick__input" type="checkbox" value="notice" checked>
                             <img class="ops-pick__icon" src="assets/img/operations/icon-notice.svg" alt="" width="30" height="30" loading="lazy">
-                            <img class="ops-pick__check" src="assets/img/operations/icon-check-on.svg" alt="선택됨" width="18" height="18" loading="lazy">
+                            <span class="ops-pick__check" aria-hidden="true"></span>
                             공지 전달
-                        </li>
-                        <li class="ops-pick__item">
+                        </label>
+                        <label class="ops-pick__item">
+                            <input class="ops-pick__input" type="checkbox" value="chat">
                             <img class="ops-pick__icon" src="assets/img/operations/icon-chat.svg" alt="" width="30" height="30" loading="lazy">
-                            <img class="ops-pick__check" src="assets/img/operations/icon-check-off.svg" alt="" width="18" height="18" loading="lazy">
+                            <span class="ops-pick__check" aria-hidden="true"></span>
                             업무 대화
-                        </li>
-                        <li class="ops-pick__item">
+                        </label>
+                        <label class="ops-pick__item">
+                            <input class="ops-pick__input" type="checkbox" value="faq">
                             <img class="ops-pick__icon" src="assets/img/operations/icon-faq.svg" alt="" width="30" height="30" loading="lazy">
-                            <img class="ops-pick__check" src="assets/img/operations/icon-check-off.svg" alt="" width="18" height="18" loading="lazy">
+                            <span class="ops-pick__check" aria-hidden="true"></span>
                             FAQ 관리
-                        </li>
-                    </ul>
+                        </label>
+                    </div>
                 </div>
             </div>
         </section>

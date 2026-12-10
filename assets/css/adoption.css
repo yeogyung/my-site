@@ -178,10 +178,8 @@
         height: 48px;
     }
 
-    /* 01 — 흰 바탕만 이어지지 않도록 첫 화면에 옅은 바탕을 깐다 */
     .adoption-hero {
         padding: 44px 0 44px;
-        background: var(--bg-soft);
     }
 
     .adoption-hero__text {

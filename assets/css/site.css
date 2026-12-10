@@ -18,10 +18,16 @@
 
     --header-h: 80px;
     --content-w: 1120px;
-    --gutter: 24px;
+    --gutter: 120px;
 
     --font: "Wanted Sans Variable", "Wanted Sans", -apple-system, BlinkMacSystemFont,
         "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+
+@media (max-width: 899px) {
+    :root {
+        --gutter: 24px;
+    }
 }
 
 *,
@@ -117,7 +123,7 @@ button {
     justify-content: center;
     height: 56px;
     padding: 16px 24px;
-    border-radius: 12px; /* 시안은 4px. 더 둥글게 조정 */
+    border-radius: 4px;
     background: var(--main);
     color: var(--white);
     font-size: 16px;
@@ -473,27 +479,27 @@ button {
    -------------------------------------------------------------------------- */
 .subnav {
     background: var(--white);
-    border-bottom: 1px solid var(--subtle);
+    /* border-bottom: 1px solid var(--subtle); */
 }
 
 .subnav__list {
     display: flex;
-    gap: 36px;
+    /* gap: 36px; */
 }
 
 .subnav__link {
-    position: relative;
+    /* position: relative; */
     display: block;
-    padding: 18px 0;
+    padding: 18px 24px;
     font-size: 16px;
     font-weight: 500;
     line-height: 1.45;
     color: var(--gray);
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 /* 현재 탭 밑줄: 아래 구분선 위에 겹쳐 그린다 */
-.subnav__link::after {
+/* .subnav__link::after {
     content: "";
     position: absolute;
     left: 0;
@@ -503,28 +509,34 @@ button {
     background: var(--main);
     scale: 0 1;
     transition: scale 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
+} */
 
 .subnav__link:hover {
-    color: var(--black);
+    color: var(--main);
 }
 
 .subnav__link[aria-current="page"] {
     font-weight: 700;
-    color: var(--black);
+    color: var(--main);
+    background-color: var(--blue-tint);
 }
 
-.subnav__link[aria-current="page"]::after {
+/* .subnav__link[aria-current="page"]::after {
     scale: 1 1;
-}
+} */
 
 @media (max-width: 899px) {
     .subnav__list {
-        gap: 28px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .subnav__list > li {
+        flex: 1;
     }
 
     .subnav__link {
-        padding: 16px 0;
+        padding: 18px 20px;
         font-size: 15px;
     }
 }

@@ -114,36 +114,86 @@
     color: var(--main);
 }
 
+/* 구인구직: 공고 */
+.business-service__screen {
+    --card-w: min(344px, 85%);
+    --card-h: calc(var(--card-w) * (412 / 344));
+    --step: calc(var(--card-h) + 12px);
+    --center-offset: calc((508px - var(--card-h)) / 2);
+
+    width: 544px;
+    max-width: 100%;
+    height: 508px;
+    background: #F0F6FE;
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+.business-service__track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    /* animation: slide 7.5s linear 0.1s infinite; */
+    transform: translateY(calc(var(--center-offset) - var(--step) * 1));
+    opacity: 0;
+}
+
+.business-service__screen.is-ready .business-service__track {
+    animation:
+        warmup 0.1s linear 1,
+        reveal 0.1s steps(1, end) 1 forwards,
+        slide 7.5s linear 0.1s infinite;
+}
+
+.business-service__screen:hover .business-service__track {
+    animation-play-state: paused;
+}
+
+.business-service__card {
+    width: var(--card-w);
+    height: var(--card-h);
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 12px 36px rgba(22, 54, 90, 0.07);
+}
+
+@keyframes warmup {
+    0%   { transform: translateY(calc(var(--center-offset) - var(--step) * 1)); }
+    50%  { transform: translateY(calc(var(--center-offset) - var(--step) * 4)); }
+    100% { transform: translateY(calc(var(--center-offset) - var(--step) * 1)); }
+}
+
+@keyframes reveal {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes slide {
+    0%, 25% {
+        transform: translateY(calc(var(--center-offset) - var(--step) * 1));
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    33.33%, 58.33% {
+        transform: translateY(calc(var(--center-offset) - var(--step) * 2));
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    66.66%, 91.66% {
+        transform: translateY(calc(var(--center-offset) - var(--step) * 3));
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    100% {
+        transform: translateY(calc(var(--center-offset) - var(--step) * 4));
+    }
+}
+
+/* 운영관리: PC 모니터와 앱 (600 × 481) */
 .business-service__visual {
     display: block;
     flex: 0 1 auto;
     min-width: 0;
 }
 
-/* 구인구직: 공고 카드 + 뒤쪽 옅은 배경 (544 × 452) */
-.business-service__visual--job {
-    position: relative;
-    width: 544px;
-    max-width: 544px;
-    aspect-ratio: 544 / 452;
-}
-
-.business-service__visual--job::before {
-    content: "";
-    position: absolute;
-    inset: 25.66% 0 0;
-    background: #f7f9fc;
-}
-
-.business-service__visual--job img {
-    position: relative;
-    width: 73.53%;
-    margin-inline: auto;
-    border-radius: 4.5% / 4.35%;
-    box-shadow: 0 12px 36px rgba(22, 54, 90, 0.07);
-}
-
-/* 운영관리: PC 모니터와 앱 (600 × 481) */
 .business-service__visual--ops {
     width: 600px;
     max-width: 600px;
@@ -212,38 +262,69 @@
     height: 420px;
 }
 
-/* 지도 단계 애니메이션: step 1~5 이미지를 겹쳐 두고 순서대로 나타낸다.
-   스크립트가 없으면 마지막 단계(전체 연결)가 그대로 보인다. */
-.business-map {
-    position: relative;
-    width: 560px;
-    height: 420px;
+.business-map__bg {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
-.business-map__step {
+.business-map__spot {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--main);
+    box-shadow: 0 0 0 5px rgba(3, 112, 255, 0.3);
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+    --start-delay: 0.8s;
+    animation: lightUp 2s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--delay, 0s) + var(--start-delay)) forwards;
+}
+
+.business-map__spot::before {
+    content: "";
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    transition: opacity 0.6s ease;
+    margin: auto;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--white);
 }
 
-.business-map[data-step="1"] .business-map__step:nth-child(n + 2),
-.business-map[data-step="2"] .business-map__step:nth-child(n + 3),
-.business-map[data-step="3"] .business-map__step:nth-child(n + 4),
-.business-map[data-step="4"] .business-map__step:nth-child(n + 5) {
-    opacity: 0;
+.business-map__spot::after {
+    content: "";
+    position: absolute;
+    inset: -10.5px;
+    border-radius: 50%;
+    background: rgba(3, 112, 255, 0.24);
+    animation: blink 2.4s ease-in-out calc(var(--delay, 0s) + var(--start-delay) + 0.4s) infinite;
+}
+
+@keyframes lightUp {
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes blink {
+    0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
 }
 
 /* --------------------------------------------------------------------------
    모바일
    -------------------------------------------------------------------------- */
 @media (max-width: 899px) {
-    /* 01 — 흰 바탕만 이어지지 않도록 첫 화면에 옅은 바탕을 깐다 */
     .business-hero {
         padding: 40px 0 44px;
-        background: var(--bg-soft);
     }
 
     .business-hero__text {
@@ -309,18 +390,12 @@
         max-width: 480px;
     }
 
-    /* 342 × 414: 배경 342 × 342, 카드 302 */
-    .business-service__visual--job {
-        aspect-ratio: 342 / 414;
-    }
+    .business-service__screen {
+        --card-w: 280px;
+        --center-offset: calc((360px - var(--card-h)) / 2);
 
-    .business-service__visual--job img {
-        width: 88.3%;
-    }
-
-    .business-service__visual--job::before {
-        inset: auto 0 0;
-        aspect-ratio: 1 / 1;
+        width: 100%;
+        height: 360px;
     }
 
     /* 04 */
@@ -331,7 +406,7 @@
     .business-cta__inner {
         flex-direction: column;
         align-items: stretch;
-        gap: 28px;
+        gap: 24px;
         height: auto;
         overflow: visible;
     }
@@ -355,16 +430,10 @@
         position: relative;
         top: auto;
         right: auto;
-        width: 100%;
-        height: 347px;
+        width: min(560px, 100%);
+        height: auto;
+        margin-inline: auto;
         overflow: hidden;
-    }
-
-    .business-map {
-        position: absolute;
-        top: -22px;
-        left: 50%;
-        margin-left: -280px;
     }
 }
 
