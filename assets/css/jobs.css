@@ -44,6 +44,25 @@
     color: var(--gray);
 }
 
+.jobs-hero__work {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.jobs-hero__line {
+    width: 1px;
+    height: 16px;
+    background-color: #4e5e78;
+}
+
+.jobs-hero__live {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #4e5e78;
+}
+
 /* 휴대폰 목업(연한 배경 면 포함)을 한 장의 이미지로 사용 */
 .jobs-hero__visual {
     display: block;
@@ -270,6 +289,23 @@
 
     .jobs-hero__desc {
         font-size: 17px;
+    }
+
+    .jobs-hero__work {
+        gap: 8px;
+    }
+
+    .jobs-hero__line {
+        height: 12px;
+    }
+
+    .jobs-hero__live {
+        font-size: 14px;
+    }
+
+    .jobs-hero__work img {
+        width: 72px;
+        height: 24px;
     }
 
     .jobs-hero__text .link-arrow {
