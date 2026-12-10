@@ -33,20 +33,12 @@
     color: var(--gray);
 }
 
-/* 번호 + 제목 + 설명 행 (원칙, 연혁 공통) */
-/* 번호(또는 연도)와 내용 목록.
-   시안은 번호가 16px로 작고 제목과 멀리 떨어져 있어 번호와 내용이 따로 놀아 보였다.
-   번호를 제목과 같은 크기의 파란색으로 키워 같은 줄(글자 밑선)에 맞추고, 행 사이에 구분선을 넣었다. */
-.about-rows {
-    border-bottom: 1px solid var(--subtle);
-}
 
 .about-row {
     display: flex;
     align-items: flex-start;
     gap: 80px;
     padding: 32px 0;
-    border-top: 1px solid var(--subtle);
     line-height: 1.5;
 }
 
@@ -57,10 +49,10 @@
     /* 제목 첫 줄(30px × 1.5 = 45px)과 같은 줄 높이를 주어 숫자가 제목 줄의 세로 가운데에 오게 한다.
        글자 밑선에 맞추면 작은 숫자가 아래로 처져 보인다. */
     line-height: 45px;
-    font-size: 22px;
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: var(--main);
+    color: var(--black);
     font-variant-numeric: tabular-nums;
 }
 
@@ -272,6 +264,7 @@
 }
 
 .about-metric {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -280,6 +273,12 @@
     padding: 20px;
     border-radius: 8px;
     background: #f7f9fc;
+}
+
+.about-metric img {
+    position: absolute;
+    top: 22px;
+    right: 22px;
 }
 
 .about-metric__number {
@@ -324,23 +323,44 @@
 }
 
 .about-record__photo {
-    position: relative;
+    width: 100%;
+    max-width: 576px;
+    height: auto;
     overflow: hidden;
     border-radius: 8px;
 }
 
-.about-record__photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.about-record__track {
+    display: flex;
+    width: max-content;
+    animation: slide 12s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-.about-record__caption {
-    font-size: 12px;
-    line-height: 1.45;
-    color: var(--gray);
+.about-record__photo:hover .about-record__track {
+    animation-play-state: paused;
+}
+
+.about-record__track img {
+    width: 576px;
+    height: 386px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+@keyframes slide {
+    0%, 25% {
+        transform: translateX(0);
+    }
+    33.333%, 58.333% {
+        transform: translateX(-16.6667%);
+    }
+    66.666%, 91.666% {
+        transform: translateX(-33.3333%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
 }
 
 .about-rows--history {
@@ -520,7 +540,93 @@
 }
 
 /* --------------------------------------------------------------------------
-   07 더 많은 연결을 향해
+   07 돌봄다리 기사 소식
+   -------------------------------------------------------------------------- */
+.about-news {
+    padding: 88px 0;
+}
+
+.about-news__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 386px) minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+}
+
+.about-news__card {
+    padding: 30px 32px 44px 28px;
+    width: 386px;
+    height: 360px;
+    background-color: #152B49;
+    border-radius: 16px;
+}
+
+.about-news__card--publisher {
+    color: #ACD2FF;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.about-news__card--title {
+    margin-top: 60px;
+    color: var(--white);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.about-news__card--subtitle {
+    margin-top: 16px;
+    color: #D4E3F4;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.about-news__card--link {
+    margin-top: 72px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.about-news__card--link img{
+    filter: brightness(0) invert(1);
+}
+
+.about-news__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.about-news__item {
+    border-bottom: 1px solid #DBE3EC;
+    padding: 12px 2px 20px 0px;
+}
+
+.about-news__publisher {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    color: #066BFF;
+}
+
+.about-news__title {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #142137;
+    cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   08 더 많은 연결을 향해
    -------------------------------------------------------------------------- */
 .about-vision {
     padding: 80px 0;
@@ -695,7 +801,18 @@
     }
 
     .about-record__photo {
-        aspect-ratio: 342 / 229;
+        width: 342px;
+        height: 229px;
+    }
+
+    .about-record__photo img {
+        width: 342px;
+        height: 229px;
+    }
+
+    .about-metric img {
+        top: 16px;
+        right: 14px;
     }
 
     .about-rows--history {
@@ -745,6 +862,63 @@
     }
 
     /* 07 */
+    .about-news {
+        padding: 56px 0;
+    }
+
+    .about-news__inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 32px;
+    }
+
+    .about-news__card {
+        justify-self: center;
+        padding: 24px;
+        width: 320px;
+        height: 320px;
+    }
+
+    .about-news__card--publisher {
+        font-size: 12px;
+    }
+
+    .about-news__card--title {
+        margin-top: 44px;
+        font-size: 24px;
+    }
+
+    .about-news__card--subtitle {
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    .about-news__card--link {
+        margin-top: 76px;
+        font-size: 14px;
+    }
+
+    .about-news__card--link img{
+        width: 16px;
+        height: 16px;
+    }
+
+    .about-news__item {
+        padding: 12px 0px 16px 0px;
+    }
+
+    .about-news__publisher {
+        font-size: 12px;
+    }
+
+    .about-news__title {
+        margin-top: 8px;
+        gap: 16px;
+        font-size: 16px;
+    }
+
+    /* 08 */
     .about-vision {
         padding: 56px 0;
     }
