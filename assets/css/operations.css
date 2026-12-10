@@ -446,6 +446,7 @@
 .ops-pick__item {
     position: relative;
     flex: 1 1 0;
+    width: 100%;
     height: 104px;
     padding: 65px 0 0 15px;
     border-radius: 12px;
@@ -455,27 +456,46 @@
     line-height: 19px;
     color: #a6b5c9;
     white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
 }
 
-.ops-pick__item.is-on {
-    background: #1751a1;
-    color: var(--white);
+.ops-pick__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
 .ops-pick__icon {
     position: absolute;
     top: 16px;
-    left: 15px;
+    left: 16px;
     width: 30px;
     height: 30px;
 }
 
 .ops-pick__check {
     position: absolute;
-    top: 13px;
+    top: 12px;
     right: 12px;
     width: 18px;
     height: 18px;
+    background: url("../img/operations/icon-check-off.svg") no-repeat center / contain;
+}
+
+.ops-pick__item:has(.ops-pick__input:checked) {
+    background: #1751a1;
+    color: var(--white);
+}
+
+.ops-pick__item:has(.ops-pick__input:checked) .ops-pick__check {
+    background-image: url("../img/operations/icon-check-on.svg");
+}
+
+.ops-pick__item:has(.ops-pick__input:checked) .ops-pick__icon {
+    filter: brightness(0) invert(1);
 }
 
 /* --------------------------------------------------------------------------
@@ -555,13 +575,14 @@
     /* 시안은 심볼이 화면 폭을 꽉 채워 첫 화면을 통째로 차지했다. 글 위의 표식 정도로 줄인다. */
     .ops-brand__graphic {
         flex: none;
-        justify-content: flex-start;
+        justify-content: center;
         height: auto;
         padding: 0;
     }
 
     .ops-brand__graphic img {
-        width: 112px;
+        width: 320px;
+        height: 262px;
     }
 
     .ops-brand__body {
@@ -684,21 +705,17 @@
         margin-bottom: 32px;
     }
 
-    /* 시안은 번호 아래에 두 줄 문장이 오고 단계 사이가 넓어 휑했다.
-       번호와 문장을 한 줄에 놓고 구분선으로 나눈다. */
     .ops-notice__steps {
         display: flex !important;
         flex-direction: column;
-        gap: 0;
-        border-bottom: 1px solid var(--subtle);
+        gap: 24px;
     }
 
     .ops-notice__steps li {
         display: flex;
-        align-items: baseline;
-        gap: 18px;
-        padding: 18px 0;
-        border-top: 1px solid var(--subtle);
+        flex-direction: column;
+        gap: 20px;
+        padding: 16px 0;
         font-size: 19px;
         font-weight: 700;
         line-height: 1.45;
