@@ -407,6 +407,10 @@
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.about-cert__thumb[src*="thumb-jobinfo"] {
+  object-fit: contain;
+}
+
 .about-cert:hover .about-cert__thumb {
     transform: translateY(-4px);
     box-shadow: 0 16px 40px rgba(18, 27, 45, 0.1);
